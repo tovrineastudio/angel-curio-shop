@@ -72,47 +72,57 @@
     return Promise.resolve(false);
   }
 
-  function buildInstallGuide(env, hasNativePrompt) {
+  function buildInstallGuide(env, hasNativePrompt, lang) {
+    const en = lang ? lang === 'en' : (typeof I18N !== 'undefined' && I18N.isEn());
+    const s = typeof I18N !== 'undefined' ? I18N.SHELL_EN : null;
     if (hasNativePrompt) {
-      return {
-        mode: 'native',
-        title: 'アプリとしてインストール',
-        steps: ['「インストール」を押すとホーム画面やアプリ一覧に追加されます。'],
-        note: '通常のブラウザーからも引き続きプレイできます。'
-      };
+      return en && s
+        ? { mode: 'native', title: s.installNativeTitle, steps: s.installNativeSteps, note: s.installNativeNote }
+        : {
+            mode: 'native',
+            title: 'アプリとしてインストール',
+            steps: ['「インストール」を押すとホーム画面やアプリ一覧に追加されます。'],
+            note: '通常のブラウザーからも引き続きプレイできます。'
+          };
     }
     if (env.isAppleMobile) {
-      return {
-        mode: 'ios',
-        title: 'ホーム画面に追加する方法（iPhone / iPad）',
-        steps: [
-          'Safariの画面下部（iPadは上部）にある「共有ボタン（□↑）」をタップします。',
-          '表示されたメニューを下にスクロールし、「ホーム画面に追加」を選択します。',
-          '右上の「追加」をタップすると、ホーム画面から直接アプリとして起動できます。'
-        ],
-        note: '※ iPhone/iPadではSafariとホーム画面アプリでセーブ保存領域が分かれる場合があります。データを引き継ぐ際は、ゲーム内「設定」のセーブ書き出し／読み込み機能をご利用ください。'
-      };
+      return en && s
+        ? { mode: 'ios', title: s.installIosTitle, steps: s.installIosSteps, note: s.installIosNote }
+        : {
+            mode: 'ios',
+            title: 'ホーム画面に追加する方法（iPhone / iPad）',
+            steps: [
+              'Safariの画面下部（iPadは上部）にある「共有ボタン（□↑）」をタップします。',
+              '表示されたメニューを下にスクロールし、「ホーム画面に追加」を選択します。',
+              '右上の「追加」をタップすると、ホーム画面から直接アプリとして起動できます。'
+            ],
+            note: '※ iPhone/iPadではSafariとホーム画面アプリでセーブ保存領域が分かれる場合があります。データを引き継ぐ際は、ゲーム内「設定」のセーブ書き出し／読み込み機能をご利用ください。'
+          };
     }
     if (env.isAndroid) {
-      return {
-        mode: 'android-manual',
-        title: 'アプリとしてインストールする方法（Android）',
-        steps: [
-          'Chromeなどのブラウザー右上にあるメニュー（︙）をタップします。',
-          '「アプリをインストール」または「ホーム画面に追加」を選択してください。'
-        ],
-        note: '※ LINEやSNSなどのアプリ内ブラウザーで開いている場合は、一度Chromeで開き直すとインストールできます。通常のブラウザーのままでもプレイ可能です。'
-      };
+      return en && s
+        ? { mode: 'android-manual', title: s.installAndroidTitle, steps: s.installAndroidSteps, note: s.installAndroidNote }
+        : {
+            mode: 'android-manual',
+            title: 'アプリとしてインストールする方法（Android）',
+            steps: [
+              'Chromeなどのブラウザー右上にあるメニュー（︙）をタップします。',
+              '「アプリをインストール」または「ホーム画面に追加」を選択してください。'
+            ],
+            note: '※ LINEやSNSなどのアプリ内ブラウザーで開いている場合は、一度Chromeで開き直すとインストールできます。通常のブラウザーのままでもプレイ可能です。'
+          };
     }
-    return {
-      mode: 'unsupported',
-      title: 'アプリのインストールについて',
-      steps: [
-        'お使いのブラウザーまたは表示環境では、直接のインストール機能に対応していません。',
-        'Google Chrome / Microsoft Edge（PC・Android）または Safari（iPhone・iPad）で開くと、アプリとしてホーム画面やデスクトップに追加できます。'
-      ],
-      note: 'インストールしなくても、このまま通常のブラウザーゲームとしてすべての機能をお遊びいただけます。'
-    };
+    return en && s
+      ? { mode: 'unsupported', title: s.installUnsupportedTitle, steps: s.installUnsupportedSteps, note: s.installUnsupportedNote }
+      : {
+          mode: 'unsupported',
+          title: 'アプリのインストールについて',
+          steps: [
+            'お使いのブラウザーまたは表示環境では、直接のインストール機能に対応していません。',
+            'Google Chrome / Microsoft Edge（PC・Android）または Safari（iPhone・iPad）で開くと、アプリとしてホーム画面やデスクトップに追加できます。'
+          ],
+          note: 'インストールしなくても、このまま通常のブラウザーゲームとしてすべての機能をお遊びいただけます。'
+        };
   }
 
   function mount(win) {
@@ -166,17 +176,47 @@
       updateBanner.hidden = !canShow;
     }
 
+    function syncLocalizedPwaShell() {
+      const en = typeof I18N !== 'undefined' && I18N.isEn();
+      const s = typeof I18N !== 'undefined' ? I18N.SHELL_EN : null;
+      if (installBtn) {
+        const txt = en && s ? s.installBtn : 'アプリとしてインストール';
+        installBtn.setAttribute('aria-label', txt);
+        const span = installBtn.querySelector('span');
+        if (span) span.textContent = txt;
+      }
+      if (installModalClose) {
+        installModalClose.textContent = en && s ? s.close : '閉じる';
+      }
+      if (updateBanner) {
+        const strong = updateBanner.querySelector('.pwa-update-copy strong');
+        const span = updateBanner.querySelector('.pwa-update-copy span');
+        if (strong) strong.textContent = en && s ? s.updateTitle : '新しいバージョンが利用可能です';
+        if (span) span.textContent = en && s ? s.updateBody : 'セーブデータを保持したまま最新版へ更新できます。';
+      }
+      if (updateLaterBtn) updateLaterBtn.textContent = en && s ? s.updateLater : 'あとで';
+      if (updateApplyBtn) updateApplyBtn.textContent = en && s ? s.updateApply : '今すぐ更新';
+      if (installModal && !installModal.hidden) {
+        openInstallGuide();
+      }
+      syncStatusBadge();
+    }
+
     function syncStatusBadge() {
       if (!statusBadge) return;
+      const en = typeof I18N !== 'undefined' && I18N.isEn();
+      const s = typeof I18N !== 'undefined' ? I18N.SHELL_EN : null;
       const isOnline = win.navigator?.onLine !== false;
       if (!isOnline) {
-        statusBadge.textContent = 'オフライン動作中（キャッシュ利用）';
+        statusBadge.textContent = en && s ? s.offlineBadge : 'オフライン動作中（キャッシュ利用）';
         statusBadge.dataset.state = 'offline';
         statusBadge.hidden = false;
         return;
       }
       if (cacheStatus.total > 0 && !cacheStatus.complete && !cacheStatus.quotaLimited && currentScreen === 'title') {
-        statusBadge.textContent = `オフライン用データ準備中 (${cacheStatus.cached}/${cacheStatus.total})`;
+        statusBadge.textContent = en && s
+          ? I18N.fmt(s.cachingBadge, { cached: cacheStatus.cached, total: cacheStatus.total })
+          : `オフライン用データ準備中 (${cacheStatus.cached}/${cacheStatus.total})`;
         statusBadge.dataset.state = 'caching';
         statusBadge.hidden = false;
         return;
@@ -469,7 +509,10 @@
 
     syncInstallButton();
     syncUpdateBanner();
-    syncStatusBadge();
+    syncLocalizedPwaShell();
+    if (typeof I18N !== 'undefined' && typeof I18N.onChange === 'function') {
+      I18N.onChange(syncLocalizedPwaShell);
+    }
 
     if (doc.readyState === 'complete') {
       registerServiceWorker();

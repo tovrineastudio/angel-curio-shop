@@ -33,6 +33,7 @@ const CORE_ROOT_FILES = [
   'style.css',
   'manifest.webmanifest',
   'favicon.ico',
+  'i18n.js',
   'pwa-manager.js',
   'whole-canvas.js',
   'whole-canvas-touch.js',

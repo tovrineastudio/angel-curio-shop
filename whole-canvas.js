@@ -334,6 +334,8 @@
 
     function syncFullscreenButton() {
       if (!fsBtn) return;
+      const en = typeof I18N !== 'undefined' && I18N.isEn();
+      const s = typeof I18N !== 'undefined' ? I18N.SHELL_EN : null;
       const st = getState();
       const shouldShow = shouldShowFullscreenButton({
         screen: currentScreen,
@@ -342,11 +344,17 @@
         supported: st.supported
       });
 
+      doc.title = en && s ? s.docTitle : '天使の珍品商';
+      const viewportEl = doc.getElementById('canvas-viewport');
+      if (viewportEl) viewportEl.setAttribute('aria-label', doc.title);
+      if (frame) frame.title = doc.title;
+
       if (fsWrap) {
         fsWrap.hidden = !shouldShow;
         fsWrap.dataset.fullscreen = st.active ? 'true' : 'false';
       }
       if (fsHint) {
+        fsHint.textContent = en && s ? s.fsRecommend : '全画面プレイ推奨';
         fsHint.hidden = !(shouldShow && !st.active);
       }
 
@@ -355,7 +363,9 @@
       fsBtn.setAttribute('aria-pressed', st.active ? 'true' : 'false');
       fsBtn.setAttribute(
         'aria-label',
-        st.active ? '全画面表示を解除' : '全画面表示に切り替え'
+        st.active
+          ? (en && s ? s.fsExitAria : '全画面表示を解除')
+          : (en && s ? s.fsEnterAria : '全画面表示に切り替え')
       );
       if (fsIconExpand) {
         if (st.active) fsIconExpand.setAttribute('hidden', '');
@@ -366,6 +376,8 @@
         else fsIconExit.setAttribute('hidden', '');
       }
       if (fsLabel) fsLabel.textContent = st.active ? 'EXIT FULLSCREEN' : 'FULLSCREEN';
+      if (fsNoticeClose) fsNoticeClose.textContent = en && s ? s.close : '閉じる';
+      if (rotateDismissBtn) rotateDismissBtn.textContent = en && s ? s.rotateDismiss : 'このまま縦画面で続ける';
 
       doc.documentElement.dataset.pwaMode = st.standalone ? 'standalone' : 'browser';
       doc.documentElement.dataset.device = st.isSmartphone ? 'smartphone' : 'desktop';
@@ -450,12 +462,14 @@
           rotateDismissed = false;
         }
         if (rotateTitle && rotateBody) {
+          const en = typeof I18N !== 'undefined' && I18N.isEn();
+          const s = typeof I18N !== 'undefined' ? I18N.SHELL_EN : null;
           if (st.isSmartphonePWA) {
-            rotateTitle.textContent = '端末を横向きにしてください';
-            rotateBody.textContent = 'アプリ版では横画面・全画面でのプレイが標準です。端末の画面回転ロックがオンの場合は解除して横向きにしてください。';
+            rotateTitle.textContent = en && s ? s.rotatePwaTitle : '端末を横向きにしてください';
+            rotateBody.textContent = en && s ? s.rotatePwaBody : 'アプリ版では横画面・全画面でのプレイが標準です。端末の画面回転ロックがオンの場合は解除して横向きにしてください。';
           } else {
-            rotateTitle.textContent = '横画面でのプレイをおすすめします';
-            rotateBody.textContent = '端末を横向きに回転すると、ゲーム画面全体を大きく見やすく表示できます。';
+            rotateTitle.textContent = en && s ? s.rotateBrowserTitle : '横画面でのプレイをおすすめします';
+            rotateBody.textContent = en && s ? s.rotateBrowserBody : '端末を横向きに回転すると、ゲーム画面全体を大きく見やすく表示できます。';
           }
         }
         rotateGuide.dataset.pwa = st.isSmartphonePWA ? 'true' : 'false';
@@ -498,6 +512,8 @@
 
     function toggleFullscreen() {
       hideNotice();
+      const en = typeof I18N !== 'undefined' && I18N.isEn();
+      const s = typeof I18N !== 'undefined' ? I18N.SHELL_EN : null;
       const inFullscreen = !!getFullscreenElement(doc);
       if (inFullscreen) {
         return exitDocFullscreen(doc)
@@ -507,8 +523,8 @@
           })
           .catch(() => {
             showNotice(
-              '全画面の解除に失敗しました',
-              'ブラウザーの「Esc」キーまたは戻る操作で全画面を解除できます。'
+              en && s ? s.fsExitFailTitle : '全画面の解除に失敗しました',
+              en && s ? s.fsExitFailBody : 'ブラウザーの「Esc」キーまたは戻る操作で全画面を解除できます。'
             );
             return false;
           });
@@ -517,14 +533,14 @@
       if (!isFullscreenSupported(doc)) {
         if (isIOSDevice(win)) {
           showNotice(
-            'iPhoneでの全画面表示について',
-            'Safariの共有ボタン（□↑）から「ホーム画面に追加」をして起動すると、アドレスバーなしの全画面Webアプリとしてプレイできます。このまま通常表示でも問題なく遊べます。',
+            en && s ? s.fsIosTitle : 'iPhoneでの全画面表示について',
+            en && s ? s.fsIosBody : 'Safariの共有ボタン（□↑）から「ホーム画面に追加」をして起動すると、アドレスバーなしの全画面Webアプリとしてプレイできます。このまま通常表示でも問題なく遊べます。',
             0
           );
         } else {
           showNotice(
-            '全画面表示に対応していない環境です',
-            'お使いのブラウザーまたは表示環境では全画面APIを利用できません。通常表示のまま快適にお遊びいただけます。'
+            en && s ? s.fsUnsupportedTitle : '全画面表示に対応していない環境です',
+            en && s ? s.fsUnsupportedBody : 'お使いのブラウザーまたは表示環境では全画面APIを利用できません。通常表示のまま快適にお遊びいただけます。'
           );
         }
         return Promise.resolve(false);
@@ -539,14 +555,14 @@
         .catch(() => {
           if (isIOSDevice(win)) {
             showNotice(
-              'iPhoneでの全画面表示について',
-              '共有ボタン（□↑）→「ホーム画面に追加」から起動すると、全画面Webアプリとしてプレイできます。このまま通常表示でも遊べます。',
+              en && s ? s.fsIosTitle : 'iPhoneでの全画面表示について',
+              en && s ? s.fsIosBody : '共有ボタン（□↑）→「ホーム画面に追加」から起動すると、全画面Webアプリとしてプレイできます。このまま通常表示でも遊べます。',
               0
             );
           } else {
             showNotice(
-              '全画面表示に切り替えられませんでした',
-              'ブラウザーの設定や埋め込み制限により全画面を開始できませんでした。通常表示のままプレイを続けられます。'
+              en && s ? s.fsBlockedTitle : '全画面表示に切り替えられませんでした',
+              en && s ? s.fsBlockedBody : 'ブラウザーの設定や埋め込み制限により全画面を開始できませんでした。通常表示のままプレイを続けられます。'
             );
           }
           return false;
@@ -616,6 +632,10 @@
     // Attempt safe landscape lock on Smartphone PWA launch
     if (getState().isSmartphonePWA) {
       tryLockLandscapeSafe(win);
+    }
+
+    if (typeof I18N !== 'undefined' && typeof I18N.onChange === 'function') {
+      I18N.onChange(() => schedule(false));
     }
 
     paint();

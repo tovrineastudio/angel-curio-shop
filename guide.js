@@ -228,6 +228,175 @@ const GUIDE = (() => {
     }
   ];
 
+  const isEn = () => typeof I18N !== 'undefined' && I18N.isEn();
+  const pick = (ja, en) => (isEn() ? en : ja);
+
+  const PARTS_EN = [
+    {
+      badge: 'Part 1',
+      title: 'Shop Basics',
+      subtitle: 'Follow the glowing buttons through Day 1',
+      pages: [
+        {
+          title: '1. Start by Stocking at the "Black Market"',
+          lead: 'Click the glowing "Black Market" button on the top right to buy curios to sell.',
+          spotlightLabel: '▼ Start here! Click to buy stock',
+          steps: [
+            { label: 'Goal', text: 'Repay your <strong>45,000 G</strong> debt within <strong>90 autumn days</strong>.' },
+            { label: 'Next Step', text: 'Click <span class="guide-chip">Black Market</span> on the top right to advance straight to the next tip.' }
+          ],
+          tip: 'You can close this guide anytime with "Close ×" or "Skip".'
+        },
+        {
+          title: '2. Choose a Curio and Click "Buy"',
+          lead: 'Pick how many curios you want and purchase them, then return to the shop.',
+          spotlightLabel: () => (typeof stock === 'function' && stock() > 0)
+            ? '▼ Stocked! Click to return to shop'
+            : '✦ Choose qty and click "Buy"',
+          steps: [
+            { label: 'Buying', text: 'Use <span class="guide-chip">−</span> <span class="guide-chip">＋</span> to pick a quantity (1–10) and click <span class="guide-chip">Buy</span> (you can also <span class="guide-chip">Unlock</span> higher routes on the right).' },
+            { label: 'Return', text: 'When finished buying, click <span class="guide-chip">Back to Shop</span> in the top right.' }
+          ],
+          actionStatus: () => (typeof stock === 'function' && stock() > 0)
+            ? `✓ Bought ${stock()} item(s)! Click the glowing "Back to Shop" button in the top right.`
+            : ''
+        },
+        {
+          title: '3. Check Your Stock on the "Display Shelf"',
+          lead: 'Click any shelf slot to inspect total stock, storage reserves, and appraisal status.',
+          spotlightLabel: '✦ Click an item to view details',
+          steps: [
+            { label: 'Shelf Info', text: 'Each slot shows "Shown ○ · App○ Un○ A○" (displayed, appraised, unappraised, Grade A).' },
+            { label: 'Item Details', text: 'Click a shelf slot to view <strong>total stock, storage, and cost</strong> (unlisted stock can also be placed via <span class="guide-chip">Swap Shelf Item</span>).' }
+          ],
+          tip: 'Feel free to open item details—the guide resumes right here when you close the popup.'
+        },
+        {
+          title: '4. "Auto-Stock", Appraise & Set Prices',
+          lead: 'Click "Auto-Stock" above the shelves to automatically arrange your stocked curios.',
+          spotlightLabel: () => (typeof displayStock === 'function' && displayStock() > 0)
+            ? '✦ Click items to appraise or price'
+            : '▼ Click "Auto-Stock" to fill shelves!',
+          steps: [
+            { label: 'Auto-Stock', text: 'Pick <span class="guide-chip">Recommended</span> / <span class="guide-chip">High Margin</span> / <span class="guide-chip">Clear Stock</span> and click <span class="guide-chip">Auto-Stock</span> to arrange & refill.' },
+            { label: 'Manual & Price', text: 'Use <span class="guide-chip">＋ Place Item</span> or item details (<span class="guide-chip">Display +1</span>, <span class="guide-chip">Store −1</span>, <span class="guide-chip">Refill Same</span>, <span class="guide-chip">Swap Slot Item</span>, <span class="guide-chip">Appraise 15 G</span>, <span class="guide-chip">−10</span> <span class="guide-chip">＋10</span> <span class="guide-chip">Set</span>).' }
+          ],
+          tip: 'See the Appraisal System page in "Useful Features" for Grade A/B/C values and special gear.',
+          actionStatus: () => {
+            if (typeof displayStock === 'function' && displayStock() > 0) {
+              return `✓ ${displayStock()} item(s) on display! Continue to the next page to open shop.`;
+            }
+            if (typeof stock === 'function' && stock() > 0) {
+              return `You have ${stock()} item(s) in storage. Try clicking the glowing "Auto-Stock" button!`;
+            }
+            return '';
+          }
+        },
+        {
+          title: '5. "Open Shop" & Serving Customers',
+          lead: 'Once your shelves are stocked, click "Open Shop" on the top right to start the day!',
+          spotlightLabel: () => (typeof state !== 'undefined' && state.phase === 'serving')
+            ? '✦ Choose "Sell" or pass on each guest'
+            : '▼ Click here to Open Shop!',
+          steps: [
+            { label: 'Serving', text: 'After clicking <span class="guide-chip">Open Shop</span>, check the offer and choose <span class="guide-chip">Sell</span> or <span class="guide-chip">Decline</span>, then click <span class="guide-chip">Next Guest</span> (or <span class="guide-chip">Close & Tally</span> for the last guest).' },
+            { label: 'Speed', text: 'Use <span class="guide-chip">1×</span> <span class="guide-chip">×2</span> <span class="guide-chip">×4</span> above the counter for auto-serve, or <span class="guide-chip">Close Early</span> to finish the day.' }
+          ]
+        },
+        {
+          title: '6. "Daily Report" & "Next Day →"',
+          lead: 'After closing, review your daily tally and advance to the next business day.',
+          spotlightLabel: () => (typeof state !== 'undefined' && state.phase === 'closed')
+            ? '✦ Review & click "Next Day →"'
+            : '✦ Tally & Next Day appear after closing',
+          steps: [
+            { label: 'Daily Report', text: 'Open <span class="guide-chip">Daily Report</span> to check sales, cost of goods sold, and gross profit (you can still restock or repay debt after closing).' },
+            { label: 'Next Day', text: 'Click <span class="guide-chip">Next Day →</span> to move on (after Day 90 closes, click <span class="guide-chip">Final Settlement →</span>).' }
+          ],
+          tip: 'That covers the basics! Continue to "Useful Features" to learn Appraisal, the Codex, Ledger, and Equipment.'
+        }
+      ]
+    },
+    {
+      badge: 'Part 2',
+      title: 'Useful Features',
+      subtitle: 'Master Appraisal, Codex, Ledger & Equipment',
+      pages: [
+        {
+          title: 'Appraisal — Grading, Pricing & Codex Entry',
+          lead: 'All newly bought stock starts "Unappraised". Appraise items in their detail view to reveal grade & fair value.',
+          spotlightLabel: () => {
+            const hasUnknown = typeof state !== 'undefined' && state.inventory?.some(x => !x.known && x.qty > 0);
+            return hasUnknown ? '▼ Unappraised stock! Click to appraise' : '✦ Click an item to inspect & appraise';
+          },
+          steps: [
+            { label: 'How & Fee', text: 'Click a shelf item and press <span class="guide-chip">Appraise 15 G</span> (buying alone does not unlock an entry—<strong>appraising logs it in the Curio Codex</strong>).' },
+            { label: 'Grades A/B/C', text: 'Reveals true value: <strong>A: ~1.5×</strong> (sells well even high) / <strong>B: 1.0×</strong> (baseline) / <strong>C: 0.7×</strong> (best discounted).' },
+            { label: 'Odds & Gear', text: 'Appraised goods sell much more reliably! High-tier relics need <span class="guide-chip">Celestial Cipher Tome</span> or <span class="guide-chip">Seal Appraisal Bench</span>; <span class="guide-chip">Brass Magnifier</span> (12 G) & <span class="guide-chip">Luminance Gauge</span> boost efficiency.' }
+          ],
+          actionStatus: () => {
+            if (typeof state === 'undefined' || !Array.isArray(state.inventory)) return '';
+            const unknown = state.inventory.reduce((n, x) => n + (!x.known ? x.qty : 0), 0);
+            const known = state.inventory.reduce((n, x) => n + (x.known ? x.qty : 0), 0);
+            const qualityA = state.inventory.reduce((n, x) => n + (x.known && x.quality === 'A' ? x.qty : 0), 0);
+            const fee = typeof appraisalFee === 'function' ? appraisalFee() : 15;
+            if (unknown > 0) return `You have ${unknown} unappraised item(s). Click a shelf item and try "Appraise ${fee} G"!`;
+            if (known > 0) return `✓ All ${known} stocked item(s) are appraised (Grade A: ${qualityA}). Price them using their reference value.`;
+            return 'After buying stock, click a shelf slot to appraise items from the detail view.';
+          },
+          tip: 'Auto-Stock automatically prioritizes appraised specimens when placing expensive curios.'
+        },
+        {
+          title: 'Curio Codex — Records & Acquisition Clues',
+          lead: 'A grimoire recording lore, appraisal notes, and acquisition clues for every curio you appraise.',
+          spotlightLabel: () => (typeof state !== 'undefined' && state.phase === 'serving')
+            ? '✦ Curio Codex button'
+            : '✦ Appraised curios are logged here',
+          steps: [
+            { label: 'How to Open', text: 'Open <span class="guide-chip">Curio Codex</span> from the menu, and click <span class="guide-chip">Back to Shop</span> to return.' },
+            { label: 'Using It', text: '<strong>Appraising</strong> logs an item’s category, rarity (★1–5), lore, acquisition sources, and Lisette’s memo (18+ entries count toward the highest ending rank).' }
+          ]
+        },
+        {
+          title: 'Ledger — Finances, Debt & Shop Performance',
+          lead: 'Open "Ledger & Gear" to review income, remaining debt, and transaction history.',
+          spotlightLabel: () => (typeof state !== 'undefined' && state.phase === 'serving')
+            ? '✦ Ledger & Gear button'
+            : '✦ Switch tabs for finances & debt',
+          steps: [
+            { label: 'Records & Debt', text: 'Switch top tabs between <span class="guide-chip">Summary</span>, <span class="guide-chip">Debt Payoff</span>, <span class="guide-chip">Equipment</span>, and <span class="guide-chip">History</span>, and repay with <span class="guide-chip">Pay 100 G</span> / <span class="guide-chip">Pay Max</span>.' },
+            { label: 'Tracking', text: 'Use the Daily Balance chart (<span class="guide-chip">7 Days</span> / <span class="guide-chip">30 Days</span> / <span class="guide-chip">All</span>) and <span class="guide-chip">Goals</span> to pace your debt payoff (0% interest).' }
+          ]
+        },
+        {
+          title: 'Equipment — Expansion, Appraisal & Marketing',
+          lead: 'Purchase permanent upgrades from the Equipment panel inside "Ledger & Gear".',
+          spotlightLabel: () => (typeof state !== 'undefined' && state.phase === 'serving')
+            ? '✦ Ledger & Gear button'
+            : '✦ Buy & manage upgrades here',
+          steps: [
+            { label: 'Categories', text: 'Browse <span class="guide-chip">Expansion</span>, <span class="guide-chip">Appraisal</span>, and <span class="guide-chip">Marketing</span>, click any item to check requirements, and buy (all effects are passive).' },
+            { label: 'Impact', text: 'Expansion unlocks <strong>high-tier curios & 12→38 storage</strong>; Appraisal gear adds <strong>discounts, special appraisal & accuracy</strong>; Marketing boosts <strong>visitors & luxury sales</strong>.' }
+          ],
+          tip: 'You can reopen this guide anytime via the "Guide" button on any screen!'
+        }
+      ]
+    }
+  ];
+
+  function localizedPart(partIdx) {
+    const base = PARTS[partIdx] || PARTS[0];
+    if (!isEn() || !PARTS_EN[partIdx]) return base;
+    const enPart = PARTS_EN[partIdx];
+    return {
+      ...base,
+      badge: enPart.badge,
+      title: enPart.title,
+      subtitle: enPart.subtitle,
+      pages: base.pages.map((p, i) => enPart.pages[i] ? { ...p, ...enPart.pages[i] } : p)
+    };
+  }
+
   let openState = null;
   let rafId = 0;
 
@@ -298,7 +467,7 @@ const GUIDE = (() => {
     }
     card.hidden = false;
 
-    const part = PARTS[openState.part] || PARTS[0];
+    const part = localizedPart(openState.part);
     const page = part.pages[openState.page] || part.pages[0];
 
     clearGlowingTargets();
@@ -330,7 +499,7 @@ const GUIDE = (() => {
 
     const tag = box.querySelector('.guide-spotlight-tag');
     if (tag) {
-      const label = typeof page.spotlightLabel === 'function' ? page.spotlightLabel() : (page.spotlightLabel || '✦ ここ');
+      const label = typeof page.spotlightLabel === 'function' ? page.spotlightLabel() : (page.spotlightLabel || pick('✦ ここ', '✦ Here'));
       tag.textContent = label;
       const placeBelow = rect.top < 54;
       tag.classList.toggle('below', placeBelow);
@@ -371,21 +540,22 @@ const GUIDE = (() => {
       return;
     }
 
-    const part = PARTS[openState.part] || PARTS[0];
+    const allParts = PARTS.map((_, i) => localizedPart(i));
+    const part = allParts[openState.part] || allParts[0];
     const page = part.pages[openState.page] || part.pages[0];
     const totalPages = part.pages.length;
     const isFirstOverall = openState.part === 0 && openState.page === 0;
     const isLastOfPart1 = openState.part === 0 && openState.page === totalPages - 1;
-    const isLastOverall = openState.part === PARTS.length - 1 && openState.page === totalPages - 1;
+    const isLastOverall = openState.part === allParts.length - 1 && openState.page === totalPages - 1;
 
-    const partTabs = PARTS.map((p, idx) =>
+    const partTabs = allParts.map((p, idx) =>
       `<button type="button" class="guide-part-tab ${idx === openState.part ? 'active' : ''}" data-guide-part="${idx}" aria-pressed="${idx === openState.part}">
         <span>${p.badge}</span><strong>${p.title}</strong>
       </button>`
     ).join('');
 
     const dots = part.pages.map((_, idx) =>
-      `<button type="button" class="guide-dot ${idx === openState.page ? 'active' : ''}" data-guide-goto="${idx}" aria-label="${part.badge} ${idx + 1}ページへ"></button>`
+      `<button type="button" class="guide-dot ${idx === openState.page ? 'active' : ''}" data-guide-goto="${idx}" aria-label="${pick(`${part.badge} ${idx + 1}ページへ`, `${part.badge} Page ${idx + 1}`)}"></button>`
     ).join('');
 
     const stepsHtml = page.steps.map(step =>
@@ -394,28 +564,28 @@ const GUIDE = (() => {
 
     const statusMsg = typeof page.actionStatus === 'function' ? page.actionStatus() : '';
     const nextLabel = isLastOfPart1
-      ? '便利な機能 →'
+      ? pick('便利な機能 →', 'Useful Features →')
       : isLastOverall
-        ? 'ガイドを閉じる ✓'
-        : '次へ →';
+        ? pick('ガイドを閉じる ✓', 'Finish Guide ✓')
+        : pick('次へ →', 'Next →');
 
     const dockClass = `dock-${page.dock || 'left'}`;
 
     host.innerHTML = `
       <div class="guide-spotlight-box" hidden aria-hidden="true">
-        <span class="guide-spotlight-tag">✦ ここ</span>
+        <span class="guide-spotlight-tag">${pick('✦ ここ', '✦ Here')}</span>
       </div>
       <div class="guide-dialog ${dockClass}" role="dialog" aria-modal="false" aria-labelledby="guide-title">
         <div class="guide-header">
           <div class="guide-brand">
             <span class="guide-overline">CURIO CABINET TUTORIAL</span>
-            <div class="guide-part-tabs" role="tablist" aria-label="ガイドの構成">${partTabs}</div>
+            <div class="guide-part-tabs" role="tablist" aria-label="${pick('ガイドの構成', 'Guide sections')}">${partTabs}</div>
           </div>
-          <button type="button" class="guide-close-btn" data-guide-close aria-label="ガイドを閉じる">閉じる ×</button>
+          <button type="button" class="guide-close-btn" data-guide-close aria-label="${pick('ガイドを閉じる', 'Close guide')}">${pick('閉じる ×', 'Close ×')}</button>
         </div>
 
         <div class="guide-meta-bar">
-          <span class="guide-part-pill">${part.badge}：${part.title}</span>
+          <span class="guide-part-pill">${part.badge}${pick('：', ': ')}${part.title}</span>
           <span class="guide-page-counter">${openState.page + 1} / ${totalPages}</span>
         </div>
 
@@ -424,14 +594,14 @@ const GUIDE = (() => {
           <p class="guide-lead">${page.lead}</p>
           ${statusMsg ? `<div class="guide-live-status" role="status">${statusMsg}</div>` : ''}
           <ul class="guide-steps">${stepsHtml}</ul>
-          ${page.tip ? `<aside class="guide-tip"><strong>◈ メモ</strong><p>${page.tip}</p></aside>` : ''}
+          ${page.tip ? `<aside class="guide-tip"><strong>${pick('◈ メモ', '◈ Note')}</strong><p>${page.tip}</p></aside>` : ''}
         </div>
 
         <div class="guide-footer">
-          <button type="button" class="guide-skip-btn" data-guide-skip>スキップして閉じる</button>
-          <div class="guide-dots" aria-label="ページ一覧">${dots}</div>
+          <button type="button" class="guide-skip-btn" data-guide-skip>${pick('スキップして閉じる', 'Skip & Close')}</button>
+          <div class="guide-dots" aria-label="${pick('ページ一覧', 'Pages')}">${dots}</div>
           <div class="guide-nav-btns">
-            <button type="button" class="guide-nav-btn" data-guide-prev ${isFirstOverall ? 'disabled' : ''}>← 前へ</button>
+            <button type="button" class="guide-nav-btn" data-guide-prev ${isFirstOverall ? 'disabled' : ''}>${pick('← 前へ', '← Prev')}</button>
             <button type="button" class="guide-nav-btn primary" data-guide-next>${nextLabel}</button>
           </div>
         </div>
@@ -527,7 +697,7 @@ const GUIDE = (() => {
       return;
     }
     const statusEl = hostEl()?.querySelector('.guide-live-status');
-    const page = PARTS[openState.part]?.pages[openState.page];
+    const page = localizedPart(openState.part)?.pages[openState.page];
     if (page && typeof page.actionStatus === 'function') {
       const msg = page.actionStatus();
       if (msg && !statusEl) {
@@ -620,5 +790,9 @@ const GUIDE = (() => {
   window.addEventListener?.('resize', scheduleSpotlightSync, { passive: true });
   window.addEventListener?.('scroll', scheduleSpotlightSync, { passive: true, capture: true });
 
-  return { open, close, prev, next, isOpen, hasSeen, markSeen, resetForNewGame, maybeOpenFirstTime, sync };
+  function refresh() {
+    if (openState) renderGuide();
+  }
+
+  return { open, close, prev, next, isOpen, hasSeen, markSeen, resetForNewGame, maybeOpenFirstTime, sync, refresh };
 })();

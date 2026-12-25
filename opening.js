@@ -58,3 +58,74 @@ const OPENING_SCENES=[
     ['リゼット','仕入れというのは、何をすることなのかしら？']
   ]}
 ];
+
+const OPENING_MEDIA_EN={
+  opening_01:{label:'Exile from the Heavens',placeholder:'A white celestial city. Clad in heavenly vestments, Lisette is stripped of her wings and cast down toward the Surface.'},
+  opening_02:{label:'Back Alley After the Fall',placeholder:'A rough back alley bordering the Black Market. Lisette sits on the ground in torn celestial attire, bandages across the stubs of her wings, listening to the distant clamor of coin and trade.'},
+  opening_03:{label:'The Old Curio Shop',placeholder:'A dusty antique shop lined with angel feathers and phials. An old man offers a contract while Lisette—delighted in a black-and-emerald gothic gown left in the shop—beams with pride.'},
+  opening_04:{label:'The Next Morning’s Collection',placeholder:'The same shop the next morning. A gruff debt collector shoves the contract before a stunned Lisette as she learns of the 45,000 G debt for the first time.'}
+};
+
+const OPENING_SCENES_EN=[
+  {id:'opening_01',act:'Act I',title:'Exile',lines:[
+    ['Celestial Voice','Aptitude score: below threshold. Executing sentence of exile.'],
+    ['Lisette','...Excuse me?'],
+    ['Lisette','Whaaat?! There must be some mistake!!'],
+    ['Lisette','My eye for appraisal is unrivaled in all the Heavens!!'],
+    ['Lisette','I will never—NEVER—accept such an absurd verdict!!']
+  ]},
+  {id:'opening_02',act:'Act II',title:'A Vow on the Surface',lines:[
+    ['Lisette','...Goodness, what an intolerably dusty place.'],
+    ['Lisette','Still, everyone down here fusses terribly over those little metal disks.'],
+    ['Lisette','...Aha!'],
+    ['Lisette','So on the Surface, whoever commands the most gold commands the greatest respect!'],
+    ['Lisette','Very well, then—I shall become the wealthiest soul of all!'],
+    ['Lisette','Oh-ho-ho-ho! I shall make them regret ever doubting my talent!']
+  ]},
+  {id:'opening_03',act:'Act III',title:'A Curious Contract',lines:[
+    ['Old Man','Oho... looking to go into business for yourself, young lady?'],
+    ['Lisette','Indeed! I seek a grand establishment befitting someone of my caliber!'],
+    ['Old Man','Then how about this very place? A storied curio shop specializing in angelic artifacts.'],
+    ['Lisette','Oh my...! This feather is genuine!'],
+    ['Lisette','And this glass phial too... quite the remarkable piece!'],
+    ['Old Man','Splendid! What a discerning eye you have!'],
+    ['Lisette','Naturally! My appraisal eye never errs!'],
+    ['Old Man','A proper proprietor ought to dress the part, too. Do take this gown as well—on the house.'],
+    ['Lisette','My word! Someone here actually possesses taste!'],
+    ['Old Man','Now then, if you would just sign right here on the contract...'],
+    ['Lisette','With pleasure!'],
+    ['Lisette','Hmph! At last, mistress of my very own domain!'],
+    ['Old Man','Yes, yes... I wish you the very longest prosperity...']
+  ]},
+  {id:'opening_04',act:'Act IV',title:'The 90-Day Deadline',lines:[
+    ['Debt Collector','Hey. You the new shopkeeper?'],
+    ['Lisette','I am. And what business have you here?'],
+    ['Debt Collector','The previous owner owed 45,000 G. Per this contract, you just inherited the whole tab.'],
+    ['Lisette','.........'],
+    ['Lisette','...Forty-five... thousand?'],
+    ['Debt Collector','You have 90 days to pay it off. Miss the deadline, and we seize the shop.'],
+    ['Lisette','H-Hold everything!!'],
+    ['Lisette','Nobody mentioned a word of this to me!'],
+    ['Debt Collector','It’s written right there in the contract.'],
+    ['Lisette','The print is far too tiny!!'],
+    ['Debt Collector','Well, best of luck to you, miss.'],
+    ['Lisette','.........'],
+    ['Lisette','H-Heh... hehehe...'],
+    ['Lisette','Very well! I accept your challenge!'],
+    ['Lisette','With ninety whole days, earning a mere 45,000 G will be child’s play!'],
+    ['Lisette','.........'],
+    ['Lisette','...By the way...'],
+    ['Lisette','What, precisely, does "buying wholesale stock" entail?']
+  ]}
+];
+
+function getOpeningScene(index){
+  const base=OPENING_SCENES[index];
+  if(!base)return null;
+  if(typeof I18N!=='undefined'&&I18N.isEn()&&OPENING_SCENES_EN[index]){
+    const media=OPENING_MEDIA_EN[base.id]||{};
+    return {...base,...OPENING_SCENES_EN[index],mediaEn:media};
+  }
+  return base;
+}
+

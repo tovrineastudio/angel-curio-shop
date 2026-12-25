@@ -167,3 +167,285 @@ const CODEX_MANUSCRIPT={
   acquisition:['天上の密輸ルート','地下保管庫が必要']}
 };
 const CODEX_RARITY_LABELS=['一般','上等','珍品','希少','伝説'];
+const CODEX_RARITY_LABELS_EN=['Common','Fine','Curio','Rare','Legendary'];
+
+const CODEX_MANUSCRIPT_EN={
+ dust:{
+  category:'Celestial Remnant',
+  description:[
+   'A fine, faintly luminous powder said to have flaked away from angelic wings.',
+   'Long traded as an ingredient for elixirs said to sharpen aptitude, though no reliable record confirms any such effect.',
+   'As one of the most widely circulated curios of celestial origin, it is often the very first specimen a novice appraiser handles.'
+  ],
+  memo:'If aptitude could be acquired simply by dusting oneself with powder, the celestial examinations would hardly have been necessary.',
+  acquisition:['Surface Black Market','Fallen-Wing Peddler','No shop expansion required']
+ },
+ tear:{
+  category:'Celestial Elixir',
+  description:[
+   'A dimly glowing liquid purported to be distilled from angelic tears.',
+   'Folklore claims it awakens lost memories; older chronicles speak of drinkers dreaming vividly of long-forgotten years.',
+   'Whether that owes to any true property of the liquid or merely to the drinker’s suggestibility remains unresolved.'
+  ],
+  memo:'Do angels weep, you ask? Of course we do—provided the occasion is genuinely worth the trouble.',
+  acquisition:['Surface Black Market','Fallen-Wing Peddler','No shop expansion required']
+ },
+ feather:{
+  category:'Angelic Anatomical Relic',
+  description:[
+   'A single plume said to have been shed from an angel’s wing.',
+   'Its pale shaft carries a gentle luminescence that shifts toward gold depending on the angle of light.',
+   'Prized among nobles and collectors as a charm of good fortune, though older records whisper of masterless feathers weeping softly late at night.'
+  ],
+  memo:'A lovely feather, is it not? Though I cannot vouch that its former owner was half as lovely.',
+  acquisition:['Surface Black Market','Fallen-Wing Peddler','Registered as appraised in Normal Event N03 when inspected (Grade B+) via Choice B','No shop expansion required']
+ },
+ blood:{
+  category:'Celestial Elixir',
+  description:[
+   'A crimson liquid with a subtle sheen, peddled as preserved angelic blood.',
+   'Touted for centuries as a panacea ingredient, yet its actual medicinal merit remains doubtful.',
+   'Some specimens resist coagulation even after long storage—cited by believers as proof of heavenly origin, though skeptics suspect alchemical counterfeits.'
+  ],
+  memo:'A panacea, indeed? The moment a merchant utters the word "cure-all," you ought to start suspecting them.',
+  acquisition:['Surface Black Market','Fallen-Wing Peddler','No shop expansion required']
+ },
+ bone:{
+  category:'Angelic Anatomical Relic',
+  description:[
+   'An unusually shaped bone believed to have anchored an angel’s wing.',
+   'Its distinct curvature is unseen in terrestrial creatures, inspiring old workshops to copy its lines for ritual tools and ornaments.',
+   'Authentication requires inspecting not only the silhouette, but also the faint luminous response clinging to the bone’s surface.'
+  ],
+  memo:'A bone that bore the weight of wings. Hardly glamorous, yet far harder-working than it looks.',
+  acquisition:['Surface Black Market','Fallen-Wing Peddler','No shop expansion required']
+ },
+ voice:{
+  category:'Sealed Celestial Phenomenon',
+  description:[
+   'A curio said to hold an angel’s voice sealed inside a glass phial.',
+   'Hold it near your ear, and you may catch a faint melody or something akin to a whisper.',
+   'Accounts disagree on whether it is a hymn of blessing, a prayer, or a plea for help—its true nature remains unknown.',
+   'No trustworthy appraisal record exists regarding what happens if the stopper is pulled.'
+  ],
+  memo:'Stuffing a voice into a bottle is a rather heavy-handed method of preservation. One might spare a thought for the appraiser.',
+  acquisition:['Surface Black Market','Fallen-Wing Peddler',"Smugglers' Auction",'Requires Extra Display Shelves']
+ },
+ halo_shard:{
+  category:'Celestial Sacred Relic',
+  description:[
+   'A shard neither wholly metal nor crystal, believed to have broken from a halo once suspended above an angel’s brow.',
+   'Ancient Celestial Script is engraved across its surface, though few living souls can read its meaning accurately.',
+   'Some theorize halos denoted angelic rank, yet a lone fragment can never identify its former bearer.',
+   'Specimens that still emit a soft glow despite being chipped fetch high regard among collectors.'
+  ],
+  memo:'Chipped or not, a halo remains a halo. How shallow to imagine only intact objects possess worth.',
+  acquisition:['Surface Black Market','Fallen-Wing Peddler',"Smugglers' Auction",'Requires Extra Display Shelves','Appraisal requires Celestial Cipher Tome']
+ },
+ oil:{
+  category:'Celestial Elixir',
+  description:[
+   'A fragrant oil of supposed heavenly provenance, glowing softly with a sweet aroma.',
+   'Even a single drop soaked into cloth is said to leave a delicate scent lingering for hours.',
+   'Old rites reportedly used it for blessing and purification, though its true preparation has been lost.',
+   'Its phials are often exquisitely wrought; many collectors value the vessel’s artistry as highly as the oil itself.'
+  ],
+  memo:'A pleasant scent, certainly. Yet I am scarcely green enough to let perfume cloud my valuation.',
+  acquisition:['Surface Black Market','Fallen-Wing Peddler',"Smugglers' Auction",'Requires Extra Display Shelves']
+ },
+ eye:{
+  category:'Sealed Anatomical Relic',
+  description:[
+   'An eyeball attributed to an angel, housed inside a heavily sealed glass vessel.',
+   'Its deep blue iris catches the light with an unsettlingly lifelike brilliance.',
+   'Legends say it continues watching its surroundings long after losing its owner, and many visitors complain of feeling its gaze during display.',
+   'Breaking the seal is strongly discouraged; proper appraisal demands specialized gear and utmost care.'
+  ],
+  memo:'...It is staring right at me. Very well—let the specimen observe a master appraiser at work.',
+  acquisition:["Smugglers' Auction",'Celestial Smugglers','Requires Locked Display Case','Appraisal requires Seal Appraisal Bench','Registered in Special Event S04 when reinforced & appraised via Choice A']
+ },
+ silver_bone:{
+  category:'Angelic Anatomical Relic',
+  description:[
+   'An exquisite wing-bone specimen gleaming with a silvery-white luster.',
+   'Unlike ordinary wing bones, its sheen resembles burnished metal from certain angles.',
+   'Old collection ledgers attributed such specimens to high-ranking angels, though concrete proof is lacking.',
+   'Well-preserved examples are rare and prized as much for their sculptural elegance as for their lineage.'
+  ],
+  memo:'Lovely down to the very marrow. Perhaps angels are not entirely without redeeming qualities.',
+  acquisition:["Smugglers' Auction",'Celestial Smugglers','Requires Locked Display Case']
+ },
+ memory:{
+  category:'Celestial Memory Medium',
+  description:[
+   'A remarkably clear crystal said to be a solidified fragment of heavenly memory.',
+   'Held against the light, silhouettes of landscapes or figures sometimes shimmer within.',
+   'Scholars still debate whether these visions are genuine recollections or mere projections of the viewer’s imagination.',
+   'Certain specimens retain archaic Celestial Script along their facets, demanding specialist cipher work to appraise.'
+  ],
+  memo:'Even memories turned into merchandise—surface commerce truly knows no bounds. Though no coin could ever buy mine.',
+  acquisition:["Smugglers' Auction",'Celestial Smugglers','Requires Locked Display Case','Appraisal requires Celestial Cipher Tome','Registered in Special Event S05 when purchased as appraised Grade A via Choice A']
+ },
+ core:{
+  category:'Forbidden Anatomical Relic',
+  description:[
+   'A darkly gleaming core rumored to have been extracted from a fallen angel.',
+   'Layered seals cover its surface, yet observers report it reacting differently depending on who draws near.',
+   'Whether it once sustained life or crystallized during the moment of falling remains unknown.',
+   'Shunned in both the Heavens and the Surface alike, it demands strict containment for its peril as much as its rarity.'
+  ],
+  memo:'The heart of one who fell, is it? Detested above, no doubt—yet the Heavens do not hold a monopoly on judging value.',
+  acquisition:['Celestial Smugglers','Requires Underground Vault','Appraisal requires Seal Appraisal Bench']
+ },
+ ark:{
+  category:'Celestial Sacred Relic',
+  description:[
+   'A small, intricately ornamented reliquary said to have served in ancient celestial ceremonies.',
+   'Rumors insist a momentous secret sleeps inside, yet no verifiable record confirms anyone has ever looked within.',
+   'Crafted from rare materials with masterwork filigree, the coffer commands immense value as an art object regardless of its contents.'
+  ],
+  memo:'Worthless because its contents are unknown? Quite the opposite—mystery itself carries a princely price.',
+  acquisition:['Celestial Smugglers','Requires Underground Vault','Appraisal requires Seal Appraisal Bench']
+ },
+ halo:{
+  category:'Primordial Celestial Relic',
+  description:[
+   'A legendary relic preserving a halo design far older than any surviving form.',
+   'Intricate Celestial Script and layered ornamentation weave through its ring—even modern appraisal methods struggle to decode it completely.',
+   'Some claim halos once signified both rank and office in the Heavens.',
+   'If genuine, this artifact may hold the key to how the Heavens themselves defined worth.'
+  ],
+  memo:'A halo does not dictate worth. It is the one with eyes to judge who determines a halo’s true value.',
+  acquisition:['Celestial Smugglers','Requires Underground Vault','Appraisal requires Celestial Cipher Tome']
+ },
+ ear:{
+  category:'Angelic Anatomical Relic',
+  description:[
+   'A single ear specimen, smooth as white porcelain, purported to have been severed from an angel.',
+   'In the Heavens, angels are said to listen not only to prayers, but also to unspoken confessions of guilt.',
+   'Popular superstition therefore claims the ear still harbors overheard secrets.',
+   'No verified record reports sound ever emerging from one; appraisal rests upon delicate contour and preservation.'
+  ],
+  memo:'An ear that heard too many secrets? How unfortunate. In trade, knowing how to pretend one heard nothing is an essential skill.',
+  acquisition:['Surface Black Market','Fallen-Wing Peddler','No shop expansion required']
+ },
+ nose:{
+  category:'Angelic Anatomical Relic',
+  description:[
+   'A small preserved specimen centering on the nasal bridge, allegedly taken from an angelic face.',
+   'A rare handful emit a faint aroma reminiscent of blossoms or wild herbs.',
+   'Old merchant journals claim angels could scent sin and falsehood, though no proof supports the tale.',
+   'Perfumed counterfeits abound; appraisers must scrutinize the excision plane and preservation marks with care.'
+  ],
+  memo:'A nose that smells out lies? If that were true, half the merchants on the Surface would be out of business overnight.',
+  acquisition:['Surface Black Market','Fallen-Wing Peddler','No shop expansion required']
+ },
+ little_finger:{
+  category:'Angelic Anatomical Relic',
+  description:[
+   'An angel’s little finger preserved in the delicate curve of prayer.',
+   'Its slender joints differ subtly from mortal anatomy, and specimens said to have served in devotion retain a faint glow.',
+   'Nobles once kept such fingers in jeweled caskets as household talismans.',
+   'No appraisal evidence, however, supports claims that it grants prayers.'
+  ],
+  memo:'A miracle granted by a single pinky? How wonderfully convenient—though the price tag is seldom quite so modest.',
+  acquisition:['Surface Black Market','No shop expansion required']
+ },
+ golden_hair:{
+  category:'Angelic Hair Relic',
+  description:[
+   'A bundled lock of hair shining like spun gold, said to have been shorn from an angel.',
+   'Each strand is gossamer-fine, shifting from rich gold to pale silver depending on the light.',
+   'Tradition holds that bringing shorn celestial hair down to the Surface was once strictly forbidden.',
+   'Whatever the truth, artisans prize matched, lustrous locks for jewelry and fine embroidery.'
+  ],
+  memo:'Even hair turned into stock—angels truly get no peace. ...And kindly keep your hands off mine.',
+  acquisition:['Fallen-Wing Peddler','No shop expansion required']
+ },
+ nail:{
+  category:'Angelic Hard Tissue',
+  description:[
+   'A translucent shard of fingernail said to have been clipped from an angel’s fingertip.',
+   'Even paper-thin fragments keep a faint sheen, revealing slender threads of light within when tilted.',
+   'Old chronicles mention a custom of preserving such parings as proof an angel had touched the Surface.',
+   'Unlike whole-finger relics, nail specimens are judged by clarity, completeness, and microscopic surface markings.'
+  ],
+  memo:'Sacred down to the very nail parings—what a grandiose title "angel" is. Whether it merits the price is another matter entirely.',
+  acquisition:['Surface Black Market','Fallen-Wing Peddler','No shop expansion required']
+ },
+ tongue:{
+  category:'Sealed Anatomical Relic',
+  description:[
+   'A preserved tongue attributed to an angel who once spoke words of blessing.',
+   'Within its heavy containment vessel, fine markings along the surface occasionally glimmer.',
+   'Unlike a bottled voice, this relic purports to be the very organ of speech itself.',
+   'Lore whispers that an angel deprived of their tongue can never utter a blessing again, though no firm record endures.'
+  ],
+  memo:'So even silence commands a price. If it spares me from listening to drivel, that hardly sounds like a bad bargain.',
+  acquisition:['Fallen-Wing Peddler',"Smugglers' Auction",'Requires Extra Display Shelves']
+ },
+ teeth:{
+  category:'Angelic Hard Tissue',
+  description:[
+   'A set of teeth attributed to an angel, neatly arranged upon an ornate specimen mount.',
+   'Notable for a porcelain-smooth enamel and subtle contours unlike human dentition.',
+   'Because angels are said to require no mortal food, scholars endlessly debate what purpose such teeth served.',
+   'Unlike skeletal pieces, individual wear and replacement marks let appraisers speculate about the original bearer.'
+  ],
+  memo:'Strange that beings who never dine still possess teeth. Mind you, there were plenty of faces in the Heavens I would gladly have bitten.',
+  acquisition:["Smugglers' Auction",'Requires Extra Display Shelves']
+ },
+ skin:{
+  category:'Angelic Dermal Relic',
+  description:[
+   'A thin strip of preserved skin claimed to have been taken from an angel.',
+   'Held before a lamp, delicate patterns unknown to terrestrial biology appear faintly across the membrane.',
+   'Old treatises insist angelic skin can never be scarred—yet excised specimens clearly display cutting marks.',
+   'That contradiction remains a lasting point of contention in both authentication and anatomical scholarship.'
+  ],
+  memo:'Unscarred skin bearing neat excision marks... Folklore has a curious habit of remembering only what is convenient.',
+  acquisition:["Smugglers' Auction",'Requires Extra Display Shelves']
+ },
+ spinal_cord:{
+  category:'Forbidden Neural Relic',
+  description:[
+   'A slender neural specimen reportedly drawn from within an angel’s spine.',
+   'Unlike wing bones or skeletal artifacts, this tissue is thought to have transmitted bodily motion.',
+   'Some records note that people who touch the vessel experience the phantom sensation of wings upon their own backs.',
+   'Whether that stems from the tissue itself or from the seal remains unknown.',
+   'Given the murky circumstances of its harvest, even seasoned underground collectors hesitate to handle it.'
+  ],
+  memo:'It took more than bone alone to move those wings... Why is my back prickling when I have not even touched the jar?',
+  acquisition:["Smugglers' Auction",'Celestial Smugglers','Requires Locked Display Case']
+ },
+ trapped_soul:{
+  category:'Forbidden Spiritual Relic',
+  description:[
+   'An extraordinarily rare containment vessel rumored to imprison an angel’s soul itself.',
+   'A shapeless pale radiance drifts inside, occasionally coalescing into the faint outline of a figure.',
+   'Where a Celestial Memory Crystal holds mere fragments of recollection, this relic claims to hold the bearer’s very existence.',
+   'Yet terrestrial appraisal has no means of proving what a soul is, nor whether any consciousness remains within.',
+   'Coveted feverishly by certain collectors as the ultimate emblem of surface commerce claiming even heavenly beings as property.'
+  ],
+  memo:'Slapping a price tag even on a soul—how terrifyingly brazen surface merchants are. ...Still, I never granted any buyer the right to decide its worth.',
+  acquisition:['Celestial Smugglers','Requires Underground Vault']
+ }
+};
+
+function getCodexEntry(id){
+ const base=CODEX_MANUSCRIPT[id];
+ if(!base)return null;
+ if(typeof I18N!=='undefined'&&I18N.isEn()&&CODEX_MANUSCRIPT_EN[id]){
+  return {...base,...CODEX_MANUSCRIPT_EN[id]};
+ }
+ return base;
+}
+
+function codexRarityLabel(stars){
+ const idx=Math.max(0,Math.min(4,(Number(stars)||1)-1));
+ if(typeof I18N!=='undefined'&&I18N.isEn()){
+  return CODEX_RARITY_LABELS_EN[idx]||CODEX_RARITY_LABELS_EN[0];
+ }
+ return CODEX_RARITY_LABELS[idx]||CODEX_RARITY_LABELS[0];
+}
+

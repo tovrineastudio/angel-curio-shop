@@ -45,6 +45,14 @@
       -webkit-touch-callout: none;
       user-select: none;
     }
+    html[data-lang="en"], html[data-lang="en"] body {
+      font-family: Georgia, 'Times New Roman', 'Noto Serif JP', serif;
+    }
+    html[data-lang="en"] #pwa-install-btn,
+    html[data-lang="en"] #fs-recommend-hint {
+      font-family: Georgia, 'Times New Roman', system-ui, serif;
+      letter-spacing: 0.03em;
+    }
     #safe-probe {
       position: fixed;
       inset: 0;
@@ -684,6 +692,7 @@
     </div>
   </aside>
 
+  <script src="./i18n.js"></script>
   <script src="./pwa-manager.js"></script>
   <script src="./whole-canvas.js"></script>
 </body>
