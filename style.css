@@ -1351,29 +1351,80 @@ html[data-whole-canvas-phone] .guide-nav-btn{min-height:56px;padding:11px 22px;f
 .title-lang-actions{display:flex;justify-content:center;gap:10px}
 .title-lang-actions .title-panel-action{margin:0;width:auto;min-width:128px;padding:8px 18px;font-size:1rem}
 
-html[data-lang="en"],html[data-lang="en"] body{font-family:Georgia,'Times New Roman','Palatino Linotype',serif}
-html[data-lang="en"] .image-brand{font-size:26px;letter-spacing:.03em}
-html[data-lang="en"] .market-image-stage .image-brand{font-size:25px;letter-spacing:.02em}
-html[data-lang="en"] #shop-nav-dock.image-menu .tabs button{font-size:18px;line-height:1.12;padding:4px 5px}
-html[data-lang="en"] .image-shelf .good .name{font-size:15.5px;line-height:1.14;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-html[data-lang="en"] .image-shelf .good .qty{font-size:14.5px;letter-spacing:0}
-html[data-lang="en"] .image-shelf .bulk-display-btn{font-size:18px;padding:0 11px}
-html[data-lang="en"] .image-shelf .bulk-display-notice{font-size:13px;line-height:1.22}
-html[data-lang="en"] .audio-shelf-btn,html[data-lang="en"] .guide-shelf-btn{font:600 16px Georgia,'Times New Roman',serif;padding:0 12px}
-html[data-lang="en"] .secondary-image-nav button,html[data-lang="en"] .codex-image-nav button{font-size:18px}
-html[data-lang="en"] .demand-rumor{font-size:15.5px}
-html[data-lang="en"] .demand-rumor strong{font-size:17.5px}
-html[data-lang="en"] .demand-rumor .demand-details-btn{font:600 14px Georgia,'Times New Roman',serif;padding:7px 8px;max-width:155px}
+html[data-lang="en"],html[data-lang="en"] body,html[data-lang="en"] .shop-image-stage,html[data-lang="en"] .codex-image-stage{font-family:Georgia,'Times New Roman','Palatino Linotype',serif}
+html[data-lang="en"] .image-brand{font-size:25px;letter-spacing:.02em}
+html[data-lang="en"] .market-image-stage .image-brand{font-size:24px;letter-spacing:.02em}
+html[data-lang="en"] .image-stats small{font-size:13.5px}
+html[data-lang="en"] .image-stats strong{font-size:21px}
+html[data-lang="en"] #shop-nav-dock.image-menu .tabs button{font-size:17.5px;line-height:1.12;padding:4px 5px}
+html[data-lang="en"] .image-shelf .shelf-actions{gap:9px}
+html[data-lang="en"] .image-shelf .bulk-display-mode{width:154px;padding-left:10px;padding-right:4px;font:600 15.5px Georgia,'Times New Roman',serif}
+html[data-lang="en"] .image-shelf .bulk-display-btn{min-width:138px;font-size:17px;padding:0 10px}
+html[data-lang="en"] .image-shelf .bulk-display-notice{max-width:375px;font-size:13px;line-height:1.18;padding:4px 8px}
+html[data-lang="en"] .audio-shelf-btn,html[data-lang="en"] .guide-shelf-btn{font:600 15.5px Georgia,'Times New Roman',serif;padding:0 11px}
+html[data-lang="en"] .image-shelf .good .name{font-size:15px;line-height:1.14;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-lang="en"] .image-shelf .good .qty{font-size:14px;letter-spacing:0}
+html[data-lang="en"] .image-shelf .good .soldout{font-size:12.5px}
+html[data-lang="en"] .image-customer .stage-label{left:14px;gap:6px;font-size:15px}
+html[data-lang="en"] .image-customer .stage-label .btn{font-size:13.5px;min-height:33px;padding:4px 8px}
+html[data-lang="en"] .image-customer .counter-speed-dock{right:14px}
+html[data-lang="en"] .image-customer .counter-speed-dock .speed-controls{gap:4px;padding:2px 5px;font-size:13.5px}
+html[data-lang="en"] .image-customer .counter-speed-dock .speed-controls .btn{font-size:13.5px!important;min-height:33px;padding:4px 8px!important}
+html[data-lang="en"] .demand-rumor{font-size:14.5px;padding-left:20px;padding-right:20px;column-gap:10px}
+html[data-lang="en"] .demand-rumor strong{font-size:16.5px}
+html[data-lang="en"] .demand-rumor .demand-rumor-actions .demand-details-btn{min-width:174px;max-width:none;font:600 14px Georgia,'Times New Roman',serif;padding:6px 9px}
+html[data-lang="en"] .shop-image-stage:has(.image-customer .customer-card) .demand-rumor{font-size:13px;padding:2px 8px}
+html[data-lang="en"] .shop-image-stage:has(.image-customer .customer-card) .demand-rumor .demand-rumor-actions .demand-details-btn{min-width:auto;font-size:12px;padding:2px 7px}
 html[data-lang="en"] .shop-image-stage .image-dialogue .dialogue-text .speaker{font-size:20px}
-html[data-lang="en"] .shop-image-stage .image-dialogue .dialogue-text p{font-size:23px;line-height:1.36}
+html[data-lang="en"] .shop-image-stage .image-dialogue .dialogue-text p{font-size:22.5px;line-height:1.36}
+html[data-lang="en"] .image-dialogue .dialogue-next{width:auto;min-width:138px;padding:0 18px;font-size:18px;white-space:nowrap}
+html[data-lang="en"] .image-dialogue .service-dialogue-actions{gap:8px}
+html[data-lang="en"] .image-dialogue .service-dialogue-actions .btn{font-size:16px;padding:7px 13px;min-height:44px}
+html[data-lang="en"] .image-dialogue .normal-event-actions .btn{font-size:15px;line-height:1.2;padding:7px 12px;min-height:46px}
+html[data-lang="en"] .image-dialogue .dialogue-warning-actions .btn{font-size:17px;padding:7px 14px}
+html[data-lang="en"] .secondary-image-nav button{font-size:16.5px;line-height:1.15;padding:0 6px}
+html[data-lang="en"] .market-image-heading h2{font-size:30px}
+html[data-lang="en"] .market-image-heading>span{font-size:16.5px}
+html[data-lang="en"] .market-image-pager button{font-size:14.5px;padding:6px 10px}
+html[data-lang="en"] .market-image-card .market-card-info h3{font-size:18px;line-height:1.12;margin:0 0 3px;max-height:2.35em}
+html[data-lang="en"] .market-image-card:nth-child(n+4) .market-card-info h3{font-size:19.5px}
+html[data-lang="en"] .market-image-card .market-card-info strong{font-size:21px;line-height:1.15}
+html[data-lang="en"] .market-image-card .market-card-info small,html[data-lang="en"] .market-image-card .market-card-info span{font-size:13.5px;line-height:1.16}
+html[data-lang="en"] .market-image-card .market-card-buy{font-size:18px}
+html[data-lang="en"] .market-image-card .market-card-buy:disabled{font-size:12.5px;line-height:1.15;padding:0 8px}
+html[data-lang="en"] .market-card-art .market-bargain-tag,html[data-lang="en"] .market-card-art .market-order-tag{font-size:11.5px;padding:2px 6px}
+html[data-lang="en"] .market-image-route .market-route-title{font-size:20px}
+html[data-lang="en"] .market-image-route .market-route-select small{font-size:13.5px;line-height:1.22;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+html[data-lang="en"] .market-image-route .market-route-state{font-size:13.5px;line-height:1.15;padding:2px 4px}
+html[data-lang="en"] .market-image-card:has(.popular-badge)::after{content:'✦ Trending';font-size:12.5px}
+html[data-lang="en"] .market-image-card:has(.popular-badge):not(:has(.boom-badge))::after{content:'✦ Trending +10%';font-size:12.5px}
+html[data-lang="en"] .market-image-card:has(.boom-badge):not(:has(.popular-badge))::after{content:'🔥 Boom +15%';font-size:12.5px}
+html[data-lang="en"] .market-image-card:has(.popular-badge.boom-badge)::after{content:'★ Double +25%';font-size:12.5px}
+html[data-lang="en"] .ledger-image-tabs button{font:600 17.5px Georgia,'Times New Roman',serif}
 html[data-lang="en"] .ledger-summary-panel>header,html[data-lang="en"] .ledger-graph-panel>header{font-size:19px}
+html[data-lang="en"] .ledger-goal-toggle,html[data-lang="en"] .ledger-graph-range button{font:600 14px Georgia,'Times New Roman',serif;padding:5px 8px}
 html[data-lang="en"] .ledger-summary-lines>div,html[data-lang="en"] .ledger-repay-lines>div:not(.ledger-repay-actions){font-size:15px}
-html[data-lang="en"] .ledger-image-tabs button,html[data-lang="en"] .ledger-category-tabs button{font-size:16px}
-html[data-lang="en"] .market-image-card:has(.popular-badge)::after{content:'✦ Trending';font-size:13.5px}
-html[data-lang="en"] .market-image-card:has(.popular-badge):not(:has(.boom-badge))::after{content:'✦ Trending +10%';font-size:13.5px}
-html[data-lang="en"] .market-image-card:has(.boom-badge):not(:has(.popular-badge))::after{content:'🔥 Boom +15%';font-size:13.5px}
-html[data-lang="en"] .market-image-card:has(.popular-badge.boom-badge)::after{content:'★ Double +25%';font-size:13.5px}
+html[data-lang="en"] .ledger-category-tabs button{font-size:15px;padding:2px 10px}
+html[data-lang="en"] .ledger-equipment-note{font-size:13px}
+html[data-lang="en"] .ledger-equip-card strong{font-size:15.5px;line-height:1.18}
+html[data-lang="en"] .ledger-equip-card small{font-size:15px}
+html[data-lang="en"] .ledger-history-panel>header{font-size:20px}
+html[data-lang="en"] .ledger-record{padding-right:62px;grid-template-columns:76px minmax(0,1fr) 92px;font-size:13.5px}
+html[data-lang="en"] .codex-image-nav button{font-size:16px;line-height:1.15;padding:0 6px}
+html[data-lang="en"] .codex-progress{font-size:16px;letter-spacing:.01em}
+html[data-lang="en"] .codex-detail-heading{font-size:17.5px;line-height:1.22;display:flex;align-items:center;justify-content:center}
+html[data-lang="en"] .codex-detail-category{font-size:13px;line-height:1.14;white-space:normal}
+html[data-lang="en"] .codex-detail-rarity{font-size:13px;gap:5px}
+html[data-lang="en"] .codex-detail-stars{font-size:17px}
+html[data-lang="en"] .codex-detail-description{font-size:13px;line-height:1.52}
+html[data-lang="en"] .codex-detail-acquisition{font-size:12px;line-height:1.38}
+html[data-lang="en"] .codex-memo-speaker{font-size:15px}
+html[data-lang="en"] .codex-memo-text{font-size:19px;line-height:1.48}
+html[data-lang="en"] #opening .opening-dialogue .line{font-size:30px;line-height:1.48}
+html[data-lang="en"] #opening .story-novel-stage .normal-event-actions .btn{font-size:19px;line-height:1.22}
 html[data-lang="en"] .title-panel-action{font:20px Georgia,'Times New Roman',serif}
 html[data-lang="en"] .undisplayed-notice{font:600 13.5px Georgia,'Times New Roman',serif}
+html[data-lang="en"] .undisplayed-notice button{font:600 13px Georgia,'Times New Roman',serif}
+
 
 
