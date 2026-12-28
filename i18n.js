@@ -12,17 +12,18 @@
   const listeners = new Set();
 
   function normalizeLang(val) {
-    return val === 'en' ? 'en' : 'ja';
+    if (val === 'en' || val === 'es') return val;
+    return 'ja';
   }
 
   function readStoredLang() {
     try {
       const q = new URLSearchParams(win.location?.search || '').get('lang');
-      if (q === 'en' || q === 'ja') return q;
+      if (q === 'en' || q === 'es' || q === 'ja') return q;
     } catch {}
     try {
       const stored = win.localStorage?.getItem(LANG_KEY);
-      if (stored === 'en' || stored === 'ja') return stored;
+      if (stored === 'en' || stored === 'es' || stored === 'ja') return stored;
     } catch {}
     return 'ja';
   }
@@ -46,8 +47,14 @@
     return currentLang === 'en';
   }
 
-  function pick(ja, en) {
-    return currentLang === 'en' ? (en !== undefined ? en : ja) : ja;
+  function isEs() {
+    return currentLang === 'es';
+  }
+
+  function pick(ja, en, es) {
+    if (currentLang === 'es') return es !== undefined ? es : (en !== undefined ? en : ja);
+    if (currentLang === 'en') return en !== undefined ? en : ja;
+    return ja;
   }
 
   function formatTemplate(str, vars) {
@@ -57,7 +64,7 @@
 
   function formatNumber(n) {
     const num = Math.round(Number(n) || 0);
-    return num.toLocaleString(currentLang === 'en' ? 'en-US' : 'ja-JP');
+    return num.toLocaleString(currentLang === 'ja' ? 'ja-JP' : 'en-US');
   }
 
   function formatGold(n) {
@@ -107,14 +114,14 @@
       try {
         if (e.origin && win.location?.origin && e.origin !== win.location.origin) return;
       } catch {}
-      if (e.data?.type === 'game-lang-change' && (e.data.lang === 'ja' || e.data.lang === 'en')) {
+      if (e.data?.type === 'game-lang-change' && (e.data.lang === 'ja' || e.data.lang === 'en' || e.data.lang === 'es')) {
         if (e.data.lang !== currentLang) {
           setLang(e.data.lang, { persist: true, broadcast: false });
         }
       }
     });
     win.addEventListener('storage', (e) => {
-      if (e.key === LANG_KEY && (e.newValue === 'ja' || e.newValue === 'en') && e.newValue !== currentLang) {
+      if (e.key === LANG_KEY && (e.newValue === 'ja' || e.newValue === 'en' || e.newValue === 'es') && e.newValue !== currentLang) {
         setLang(e.newValue, { persist: false, broadcast: false });
       }
     });
@@ -411,72 +418,146 @@
     normal: 'Calm'
   };
 
-  // Helper getters that always respect current language cleanly
-  function prodName(p) {
-    if (!p) return '';
-    return isEn() ? (PRODUCTS_EN[p.id]?.name || p.name) : p.name;
+  function esDict() {
+    return win.I18N_ES || {};
   }
-  function prodDesc(p) {
-    if (!p) return '';
-    return isEn() ? (PRODUCTS_EN[p.id]?.desc ?? p.desc) : p.desc;
+
+  function shell(key, jaFallback) {
+    if (isEs()) return esDict().SHELL_ES?.[key] ?? SHELL_EN[key] ?? jaFallback;
+    if (isEn()) return SHELL_EN[key] ?? jaFallback;
+    return jaFallback;
   }
-  function prodRarity(p) {
-    if (!p) return '';
-    return isEn() ? (PRODUCTS_EN[p.id]?.rarity || p.rarity) : p.rarity;
+
+  // Helper getters that always respect current language cleanly (accept both obj and (id, fallback) signatures)
+  function prodName(p, jaFallback) {
+    if (!p) return jaFallback || '';
+    const id = typeof p === 'string' ? p : p.id;
+    const fallback = jaFallback !== undefined ? jaFallback : (typeof p === 'string' ? p : (p.name || ''));
+    if (isEs()) return esDict().PRODUCTS_ES?.[id]?.name || PRODUCTS_EN[id]?.name || fallback;
+    if (isEn()) return PRODUCTS_EN[id]?.name || fallback;
+    return fallback;
   }
-  function equipName(id, def) {
-    return isEn() ? (EQUIPMENT_EN[id]?.name || def?.name || id) : (def?.name || id);
+  function prodDesc(p, jaFallback) {
+    if (!p) return jaFallback || '';
+    const id = typeof p === 'string' ? p : p.id;
+    const fallback = jaFallback !== undefined ? jaFallback : (typeof p === 'object' ? (p.desc || '') : '');
+    if (isEs()) return esDict().PRODUCTS_ES?.[id]?.desc ?? PRODUCTS_EN[id]?.desc ?? fallback;
+    if (isEn()) return PRODUCTS_EN[id]?.desc ?? fallback;
+    return fallback;
   }
-  function equipDesc(id, def) {
-    return isEn() ? (EQUIPMENT_EN[id]?.desc || def?.desc || '') : (def?.desc || '');
+  function prodRarity(p, jaFallback) {
+    if (!p) return jaFallback || '';
+    const id = typeof p === 'string' ? p : p.id;
+    const fallback = jaFallback !== undefined ? jaFallback : (typeof p === 'object' ? (p.rarity || '') : '');
+    if (isEs()) return esDict().PRODUCTS_ES?.[id]?.rarity || PRODUCTS_EN[id]?.rarity || fallback;
+    if (isEn()) return PRODUCTS_EN[id]?.rarity || fallback;
+    return fallback;
   }
-  function routeName(id, def) {
-    return isEn() ? (ROUTES_EN[id]?.name || def?.name || id) : (def?.name || id);
+  function equipName(id, defOrFallback) {
+    const fallback = typeof defOrFallback === 'string' ? defOrFallback : (defOrFallback?.name || id);
+    if (isEs()) return esDict().EQUIPMENT_ES?.[id]?.name || EQUIPMENT_EN[id]?.name || fallback;
+    if (isEn()) return EQUIPMENT_EN[id]?.name || fallback;
+    return fallback;
   }
-  function routeDesc(id, def) {
-    return isEn() ? (ROUTES_EN[id]?.desc || def?.desc || '') : (def?.desc || '');
+  function equipDesc(id, defOrFallback) {
+    const fallback = typeof defOrFallback === 'string' ? defOrFallback : (defOrFallback?.desc || '');
+    if (isEs()) return esDict().EQUIPMENT_ES?.[id]?.desc || EQUIPMENT_EN[id]?.desc || fallback;
+    if (isEn()) return EQUIPMENT_EN[id]?.desc || fallback;
+    return fallback;
   }
-  function customerName(c) {
-    if (!c) return '';
-    if (isEn() && c.id && CUSTOMERS_EN[c.id]?.name) return CUSTOMERS_EN[c.id].name;
-    return c.name || '';
+  function routeName(id, defOrFallback) {
+    const fallback = typeof defOrFallback === 'string' ? defOrFallback : (defOrFallback?.name || id);
+    if (isEs()) return esDict().ROUTES_ES?.[id]?.name || ROUTES_EN[id]?.name || fallback;
+    if (isEn()) return ROUTES_EN[id]?.name || fallback;
+    return fallback;
+  }
+  function routeDesc(id, defOrFallback) {
+    const fallback = typeof defOrFallback === 'string' ? defOrFallback : (defOrFallback?.desc || '');
+    if (isEs()) return esDict().ROUTES_ES?.[id]?.desc || ROUTES_EN[id]?.desc || fallback;
+    if (isEn()) return ROUTES_EN[id]?.desc || fallback;
+    return fallback;
+  }
+  function customerName(c, jaFallback) {
+    if (!c) return jaFallback || '';
+    const id = typeof c === 'string' ? c : c.id;
+    const fallback = jaFallback !== undefined ? jaFallback : (typeof c === 'string' ? c : (c.name || ''));
+    if (isEs() && id && esDict().CUSTOMERS_ES?.[id]?.name) return esDict().CUSTOMERS_ES[id].name;
+    if (isEn() && id && CUSTOMERS_EN[id]?.name) return CUSTOMERS_EN[id].name;
+    return fallback;
+  }
+  function customerLine(c, jaFallback) {
+    if (!c) return jaFallback || '';
+    const id = typeof c === 'string' ? c : c.id;
+    const fallback = jaFallback !== undefined ? jaFallback : (typeof c === 'object' ? (c.line || '') : '');
+    if (isEs() && id && esDict().CUSTOMERS_ES?.[id]?.line) return esDict().CUSTOMERS_ES[id].line;
+    if (isEn() && id && CUSTOMERS_EN[id]?.line) return CUSTOMERS_EN[id].line;
+    return fallback;
   }
   function clientName(raw) {
     if (!raw) return '';
-    return isEn() ? (CLIENT_NAME_JA_TO_EN[raw] || raw) : raw;
+    if (isEs()) return esDict().CLIENT_NAME_JA_TO_ES?.[raw] || CLIENT_NAME_JA_TO_EN[raw] || raw;
+    if (isEn()) return CLIENT_NAME_JA_TO_EN[raw] || raw;
+    return raw;
   }
-  function reputationTitle(rank) {
-    if (!rank) return '';
-    return isEn() ? (REPUTATION_EN[rank.level]?.title || rank.title) : rank.title;
+  function reputationTitle(rankOrLevel, jaFallback) {
+    if (rankOrLevel === null || rankOrLevel === undefined) return jaFallback || '';
+    const level = typeof rankOrLevel === 'object' ? rankOrLevel.level : rankOrLevel;
+    const fallback = jaFallback !== undefined ? jaFallback : (typeof rankOrLevel === 'object' ? (rankOrLevel.title || '') : '');
+    if (isEs()) return esDict().REPUTATION_ES?.[level]?.title || REPUTATION_EN[level]?.title || fallback;
+    if (isEn()) return REPUTATION_EN[level]?.title || fallback;
+    return fallback;
   }
-  function reputationPerk(rank) {
-    if (!rank) return '';
-    return isEn() ? (REPUTATION_EN[rank.level]?.perkText || rank.perkText) : rank.perkText;
+  function reputationPerk(rankOrLevel, jaFallback) {
+    if (rankOrLevel === null || rankOrLevel === undefined) return jaFallback || '';
+    const level = typeof rankOrLevel === 'object' ? rankOrLevel.level : rankOrLevel;
+    const fallback = jaFallback !== undefined ? jaFallback : (typeof rankOrLevel === 'object' ? (rankOrLevel.perkText || '') : '');
+    if (isEs()) return esDict().REPUTATION_ES?.[level]?.perkText || REPUTATION_EN[level]?.perkText || fallback;
+    if (isEn()) return REPUTATION_EN[level]?.perkText || fallback;
+    return fallback;
   }
-  function boomName(id, def) {
-    return isEn() ? (BOOMS_EN[id]?.name || def?.name || id) : (def?.name || id);
+  function boomName(id, defOrFallback) {
+    const fallback = typeof defOrFallback === 'string' ? defOrFallback : (defOrFallback?.name || id);
+    if (isEs()) return esDict().BOOMS_ES?.[id]?.name || BOOMS_EN[id]?.name || fallback;
+    if (isEn()) return BOOMS_EN[id]?.name || fallback;
+    return fallback;
   }
-  function boomLine(id, def) {
-    return isEn() ? (BOOMS_EN[id]?.line || def?.line || '') : (def?.line || '');
+  function boomLine(id, defOrFallback) {
+    const fallback = typeof defOrFallback === 'string' ? defOrFallback : (defOrFallback?.line || '');
+    if (isEs()) return esDict().BOOMS_ES?.[id]?.line || BOOMS_EN[id]?.line || fallback;
+    if (isEn()) return BOOMS_EN[id]?.line || fallback;
+    return fallback;
   }
-  function endingName(id, jaMap) {
-    return isEn() ? (ENDINGS_EN[id] || jaMap?.[id] || id) : (jaMap?.[id] || id);
+  function endingName(id, jaMapOrFallback) {
+    const fallback = typeof jaMapOrFallback === 'string' ? jaMapOrFallback : (jaMapOrFallback?.[id] || id);
+    if (isEs()) return esDict().ENDINGS_ES?.[id] || ENDINGS_EN[id] || fallback;
+    if (isEn()) return ENDINGS_EN[id] || fallback;
+    return fallback;
   }
-  function speechList(key, jaMap) {
+  function speechList(key, jaListOrMap) {
+    if (isEs()) return esDict().SPEECH_ES?.[key] || esDict().SPEECH_ES?.prepare || SPEECH_EN[key] || SPEECH_EN.prepare;
     if (isEn()) return SPEECH_EN[key] || SPEECH_EN.prepare;
-    return jaMap?.[key] || jaMap?.prepare || [''];
+    if (Array.isArray(jaListOrMap)) return jaListOrMap;
+    return jaListOrMap?.[key] || jaListOrMap?.prepare || [''];
   }
-  function afterOpeningLine(idx, jaArr) {
-    return isEn() ? (AFTER_OPENING_EN[idx] || AFTER_OPENING_EN[0]) : (jaArr?.[idx] || '');
+  function afterOpeningLine(idx, jaArrOrStr) {
+    const fallback = typeof jaArrOrStr === 'string' ? jaArrOrStr : (Array.isArray(jaArrOrStr) ? (jaArrOrStr[idx] || '') : '');
+    if (isEs()) return esDict().AFTER_OPENING_ES?.[idx] || esDict().AFTER_OPENING_ES?.[0] || AFTER_OPENING_EN[idx] || fallback;
+    if (isEn()) return AFTER_OPENING_EN[idx] || AFTER_OPENING_EN[0] || fallback;
+    return fallback;
   }
-  function debtCelebrationLine(idx, jaArr) {
-    return isEn() ? (DEBT_CELEBRATION_EN[idx] || '') : (jaArr?.[idx] || '');
+  function debtCelebrationLine(idx, jaArrOrStr) {
+    const fallback = typeof jaArrOrStr === 'string' ? jaArrOrStr : (Array.isArray(jaArrOrStr) ? (jaArrOrStr[idx] || '') : '');
+    if (isEs()) return esDict().DEBT_CELEBRATION_ES?.[idx] || DEBT_CELEBRATION_EN[idx] || fallback;
+    if (isEn()) return DEBT_CELEBRATION_EN[idx] || fallback;
+    return fallback;
   }
   function moodLabel(mood) {
+    if (isEs()) return esDict().MOODS_ES?.[mood] || esDict().MOODS_ES?.normal || MOODS_EN[mood] || MOODS_EN.normal;
     if (isEn()) return MOODS_EN[mood] || MOODS_EN.normal;
     return ({ proud: '得意', happy: '笑顔', surprised: '驚き', worried: '困惑', angry: '不満' })[mood] || '通常';
   }
   function speakerLabel(idOrName) {
+    if (isEs()) return esDict().SPEAKER_JA_TO_ES?.[idOrName] || idOrName;
     if (!isEn()) return idOrName;
     const map = {
       'リゼット': 'Lisette',
@@ -509,12 +590,12 @@
     return s === 'リゼット' || s === 'Lisette';
   }
   function isNarratorSpeaker(s) {
-    return s === '地の文' || s === 'Narration' || s === null || s === '';
+    return s === '地の文' || s === 'Narration' || s === 'Narración' || s === null || s === '';
   }
 
-  // English typing speed is faster (4 chars per 24ms tick vs 2 chars in JP) for smooth reading cadence
+  // Alphabetic scripts type faster (4 chars per 24ms tick vs 2 chars in JP) for smooth reading cadence
   function typingStep() {
-    return isEn() ? 4 : 2;
+    return currentLang === 'ja' ? 2 : 4;
   }
 
   return {
@@ -522,7 +603,9 @@
     getLang,
     setLang,
     isEn,
+    isEs,
     pick,
+    shell,
     fmt: formatTemplate,
     formatNumber,
     formatGold,
@@ -546,6 +629,7 @@
     routeName,
     routeDesc,
     customerName,
+    customerLine,
     clientName,
     reputationTitle,
     reputationPerk,

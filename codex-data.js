@@ -435,6 +435,9 @@ const CODEX_MANUSCRIPT_EN={
 function getCodexEntry(id){
  const base=CODEX_MANUSCRIPT[id];
  if(!base)return null;
+ if(typeof I18N!=='undefined'&&I18N.isEs()&&typeof window!=='undefined'&&window.STORY_ES?.CODEX_MANUSCRIPT_ES?.[id]){
+  return {...base,...window.STORY_ES.CODEX_MANUSCRIPT_ES[id]};
+ }
  if(typeof I18N!=='undefined'&&I18N.isEn()&&CODEX_MANUSCRIPT_EN[id]){
   return {...base,...CODEX_MANUSCRIPT_EN[id]};
  }
@@ -443,6 +446,9 @@ function getCodexEntry(id){
 
 function codexRarityLabel(stars){
  const idx=Math.max(0,Math.min(4,(Number(stars)||1)-1));
+ if(typeof I18N!=='undefined'&&I18N.isEs()&&typeof window!=='undefined'&&window.STORY_ES?.CODEX_RARITY_LABELS_ES){
+  return window.STORY_ES.CODEX_RARITY_LABELS_ES[idx]||window.STORY_ES.CODEX_RARITY_LABELS_ES[0];
+ }
  if(typeof I18N!=='undefined'&&I18N.isEn()){
   return CODEX_RARITY_LABELS_EN[idx]||CODEX_RARITY_LABELS_EN[0];
  }

@@ -73,10 +73,14 @@
   }
 
   function buildInstallGuide(env, hasNativePrompt, lang) {
-    const en = lang ? lang === 'en' : (typeof I18N !== 'undefined' && I18N.isEn());
-    const s = typeof I18N !== 'undefined' ? I18N.SHELL_EN : null;
+    const curLang = lang || (typeof I18N !== 'undefined' ? I18N.getLang() : 'ja');
+    const s = curLang === 'es'
+      ? (typeof I18N_ES !== 'undefined' ? I18N_ES.SHELL_ES : (typeof I18N !== 'undefined' ? I18N.SHELL_EN : null))
+      : curLang === 'en'
+        ? (typeof I18N !== 'undefined' ? I18N.SHELL_EN : null)
+        : null;
     if (hasNativePrompt) {
-      return en && s
+      return s
         ? { mode: 'native', title: s.installNativeTitle, steps: s.installNativeSteps, note: s.installNativeNote }
         : {
             mode: 'native',
@@ -86,7 +90,7 @@
           };
     }
     if (env.isAppleMobile) {
-      return en && s
+      return s
         ? { mode: 'ios', title: s.installIosTitle, steps: s.installIosSteps, note: s.installIosNote }
         : {
             mode: 'ios',
@@ -100,7 +104,7 @@
           };
     }
     if (env.isAndroid) {
-      return en && s
+      return s
         ? { mode: 'android-manual', title: s.installAndroidTitle, steps: s.installAndroidSteps, note: s.installAndroidNote }
         : {
             mode: 'android-manual',
@@ -112,7 +116,7 @@
             note: '※ LINEやSNSなどのアプリ内ブラウザーで開いている場合は、一度Chromeで開き直すとインストールできます。通常のブラウザーのままでもプレイ可能です。'
           };
     }
-    return en && s
+    return s
       ? { mode: 'unsupported', title: s.installUnsupportedTitle, steps: s.installUnsupportedSteps, note: s.installUnsupportedNote }
       : {
           mode: 'unsupported',
@@ -177,25 +181,24 @@
     }
 
     function syncLocalizedPwaShell() {
-      const en = typeof I18N !== 'undefined' && I18N.isEn();
-      const s = typeof I18N !== 'undefined' ? I18N.SHELL_EN : null;
+      const sh = (key, ja) => (typeof I18N !== 'undefined' && I18N.shell ? I18N.shell(key, ja) : ja);
       if (installBtn) {
-        const txt = en && s ? s.installBtn : 'アプリとしてインストール';
+        const txt = sh('installBtn', 'アプリとしてインストール');
         installBtn.setAttribute('aria-label', txt);
         const span = installBtn.querySelector('span');
         if (span) span.textContent = txt;
       }
       if (installModalClose) {
-        installModalClose.textContent = en && s ? s.close : '閉じる';
+        installModalClose.textContent = sh('close', '閉じる');
       }
       if (updateBanner) {
         const strong = updateBanner.querySelector('.pwa-update-copy strong');
         const span = updateBanner.querySelector('.pwa-update-copy span');
-        if (strong) strong.textContent = en && s ? s.updateTitle : '新しいバージョンが利用可能です';
-        if (span) span.textContent = en && s ? s.updateBody : 'セーブデータを保持したまま最新版へ更新できます。';
+        if (strong) strong.textContent = sh('updateTitle', '新しいバージョンが利用可能です');
+        if (span) span.textContent = sh('updateBody', 'セーブデータを保持したまま最新版へ更新できます。');
       }
-      if (updateLaterBtn) updateLaterBtn.textContent = en && s ? s.updateLater : 'あとで';
-      if (updateApplyBtn) updateApplyBtn.textContent = en && s ? s.updateApply : '今すぐ更新';
+      if (updateLaterBtn) updateLaterBtn.textContent = sh('updateLater', 'あとで');
+      if (updateApplyBtn) updateApplyBtn.textContent = sh('updateApply', '今すぐ更新');
       if (installModal && !installModal.hidden) {
         openInstallGuide();
       }
@@ -204,18 +207,18 @@
 
     function syncStatusBadge() {
       if (!statusBadge) return;
-      const en = typeof I18N !== 'undefined' && I18N.isEn();
-      const s = typeof I18N !== 'undefined' ? I18N.SHELL_EN : null;
+      const sh = (key, ja) => (typeof I18N !== 'undefined' && I18N.shell ? I18N.shell(key, ja) : ja);
       const isOnline = win.navigator?.onLine !== false;
       if (!isOnline) {
-        statusBadge.textContent = en && s ? s.offlineBadge : 'オフライン動作中（キャッシュ利用）';
+        statusBadge.textContent = sh('offlineBadge', 'オフライン動作中（キャッシュ利用）');
         statusBadge.dataset.state = 'offline';
         statusBadge.hidden = false;
         return;
       }
       if (cacheStatus.total > 0 && !cacheStatus.complete && !cacheStatus.quotaLimited && currentScreen === 'title') {
-        statusBadge.textContent = en && s
-          ? I18N.fmt(s.cachingBadge, { cached: cacheStatus.cached, total: cacheStatus.total })
+        const tpl = sh('cachingBadge', '');
+        statusBadge.textContent = tpl && typeof I18N !== 'undefined'
+          ? I18N.fmt(tpl, { cached: cacheStatus.cached, total: cacheStatus.total })
           : `オフライン用データ準備中 (${cacheStatus.cached}/${cacheStatus.total})`;
         statusBadge.dataset.state = 'caching';
         statusBadge.hidden = false;

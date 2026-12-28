@@ -18,7 +18,7 @@ const FONT_CACHE = `${CACHE_PREFIX}fonts-v1`;
 const META_CACHE = `${CACHE_PREFIX}meta-v1`;
 
 /* PWA_AUTO_SYNC_START */
-const APP_VERSION = "1.0.0-8eafd7dc46";
+const APP_VERSION = "1.0.0-a17250e6cc";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -26,6 +26,7 @@ const CORE_ASSETS = [
   "./style.css",
   "./manifest.webmanifest",
   "./favicon.ico",
+  "./i18n-es.js",
   "./i18n.js",
   "./pwa-manager.js",
   "./whole-canvas.js",
@@ -37,6 +38,7 @@ const CORE_ASSETS = [
   "./opening.js",
   "./events.js",
   "./story-events.js",
+  "./story-es.js",
   "./ledger-screen.js",
   "./codex-data.js",
   "./ending-scripts.js",
@@ -127,26 +129,28 @@ const MEDIA_ASSETS = [
   "./assets/ui_market_peddler.webp"
 ];
 const ASSET_HASHES = {
-  "./index.html": "79dc5b2db5ac",
-  "./desktop-game.html": "8c8298312c18",
-  "./style.css": "e663245b3751",
+  "./index.html": "b67ec23fc670",
+  "./desktop-game.html": "d75cf2c40e4c",
+  "./style.css": "c468e79fd58d",
   "./manifest.webmanifest": "9088b3c8b6d9",
   "./favicon.ico": "9094c0f4fa1e",
-  "./i18n.js": "14b3db03ae2c",
-  "./pwa-manager.js": "78c9d7f9d4a9",
-  "./whole-canvas.js": "159ca32e53ba",
+  "./i18n-es.js": "5fa24434317a",
+  "./i18n.js": "e39fac40b971",
+  "./pwa-manager.js": "c868119add44",
+  "./whole-canvas.js": "c1ac386b290e",
   "./whole-canvas-touch.js": "f36e3c1928a7",
-  "./game.js": "35038928cfb4",
+  "./game.js": "fa987087e686",
   "./bgm.js": "f77a6bbee23e",
   "./se.js": "6db94e99350a",
-  "./guide.js": "b18f19482c9c",
-  "./opening.js": "8f7682024865",
-  "./events.js": "d1738f43383d",
-  "./story-events.js": "146450a2091d",
-  "./ledger-screen.js": "96b2e5924a13",
-  "./codex-data.js": "4389c74d368b",
-  "./ending-scripts.js": "ebfc673370a3",
-  "./demand.js": "acc4483eab5a",
+  "./guide.js": "ba9532b18c08",
+  "./opening.js": "3d1ff372ce25",
+  "./events.js": "ba094f1ee1bb",
+  "./story-events.js": "8eddfef4d875",
+  "./story-es.js": "8e68ebeb472f",
+  "./ledger-screen.js": "3e23dcadf944",
+  "./codex-data.js": "54a8f6a9a933",
+  "./ending-scripts.js": "a133b8777763",
+  "./demand.js": "c116fd167635",
   "./assets/icons/favicon.svg": "6b9876f937da",
   "./assets/icons/favicon-16x16.png": "f0c5a5025d11",
   "./assets/icons/favicon-32x32.png": "017060bce366",
