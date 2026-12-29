@@ -122,6 +122,10 @@ const OPENING_SCENES_EN=[
 function getOpeningScene(index){
   const base=OPENING_SCENES[index];
   if(!base)return null;
+  if(typeof I18N!=='undefined'&&I18N.isPtBr()&&typeof window!=='undefined'&&window.STORY_PT_BR?.OPENING_SCENES_PT_BR?.[index]){
+    const media=window.STORY_PT_BR.OPENING_MEDIA_PT_BR?.[base.id]||{};
+    return {...base,...window.STORY_PT_BR.OPENING_SCENES_PT_BR[index],mediaEn:media};
+  }
   if(typeof I18N!=='undefined'&&I18N.isEs()&&typeof window!=='undefined'&&window.STORY_ES?.OPENING_SCENES_ES?.[index]){
     const media=window.STORY_ES.OPENING_MEDIA_ES?.[base.id]||{};
     return {...base,...window.STORY_ES.OPENING_SCENES_ES[index],mediaEn:media};

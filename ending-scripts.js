@@ -72,6 +72,9 @@ const ENDING_SCRIPTS_EN=Object.freeze({
 function getEndingScript(id){
  const base=ENDING_SCRIPTS[id];
  if(!base)return null;
+ if(typeof I18N!=='undefined'&&I18N.isPtBr()&&typeof window!=='undefined'&&window.STORY_PT_BR?.ENDING_SCRIPTS_PT_BR?.[id]){
+  return window.STORY_PT_BR.ENDING_SCRIPTS_PT_BR[id];
+ }
  if(typeof I18N!=='undefined'&&I18N.isEs()&&typeof window!=='undefined'&&window.STORY_ES?.ENDING_SCRIPTS_ES?.[id]){
   return window.STORY_ES.ENDING_SCRIPTS_ES[id];
  }
