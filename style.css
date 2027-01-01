@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;500;600;700&display=swap');
 :root{font-family:'Noto Serif JP',serif;color:#e9dfc9;background:#111714;font-size:14px}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#29372f,#121a16 55%,#101310)}
 button,input{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.38}button:focus-visible,input:focus-visible{outline:2px solid #f0ce86;outline-offset:2px}.hidden{display:none!important}
@@ -1334,11 +1334,11 @@ html[data-whole-canvas-phone] .guide-nav-btn{min-height:56px;padding:11px 22px;f
 #opening .ending-result .ending-studio-credit{margin:16px 0 0;font-size:18px;letter-spacing:.1em;color:#cbb98f}
 
 /* =========================================================================
- * Quadrilingual (JA / EN / ES / PT-BR) Language Switcher & Latin Typography
+ * 5-Language (JA / EN / ES / PT-BR / ZH-TW) Switcher & Multilingual Typography
  * ========================================================================= */
 .title-lang-switch{position:absolute;right:28px;bottom:54px;z-index:4;display:inline-flex;align-items:center;gap:2px;padding:4px 5px;border-radius:999px;border:1.5px solid rgba(212,174,98,.68);background:rgba(8,22,17,.9);box-shadow:0 6px 20px rgba(0,0,0,.68),inset 0 0 0 1px rgba(249,215,133,.14)}
-.title-lang-sep{color:rgba(239,218,172,.42);font:500 15px Georgia,serif;padding:0 1px;user-select:none}
-.title-lang-btn{border:0;border-radius:999px;background:transparent;color:rgba(239,218,172,.78);padding:6px 10px;font:600 16px 'Noto Serif JP',Georgia,serif;letter-spacing:.04em;white-space:nowrap;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}
+.title-lang-sep{color:rgba(239,218,172,.42);font:500 14.5px Georgia,serif;padding:0 1px;user-select:none}
+.title-lang-btn{border:0;border-radius:999px;background:transparent;color:rgba(239,218,172,.78);padding:6px 9px;font:600 15.5px 'Noto Serif JP','Noto Serif TC',Georgia,serif;letter-spacing:.03em;white-space:nowrap;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}
 .title-lang-btn:hover,.title-lang-btn:focus-visible{color:#fff3cf;outline:none}
 .title-lang-btn.active,.title-lang-btn.is-active{background:linear-gradient(180deg,#cfa759,#8f6b2f);color:#141008;box-shadow:0 2px 8px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,244,209,.5)}
 .title-en-subtitle{position:absolute;left:958px;top:330px;width:600px;z-index:2;pointer-events:none;text-align:center;font:600 22px Georgia,'Times New Roman',serif;letter-spacing:.16em;color:#f5d999;text-shadow:0 2px 10px rgba(0,0,0,.96),0 0 3px rgba(0,0,0,.95)}
@@ -1349,8 +1349,8 @@ html[data-whole-canvas-phone] .guide-nav-btn{min-height:56px;padding:11px 22px;f
 .lang-switch-row .btn.active,.lang-switch-row .btn.primary,.title-lang-actions .title-panel-action.active,.title-lang-actions .title-panel-action.primary{background:linear-gradient(180deg,#c9a055,#89662c);border-color:#f2d184;color:#141008;font-weight:700}
 .title-lang-box{margin:0 auto 14px;padding:10px 12px;border:1px solid rgba(205,168,93,.38);border-radius:6px;background:rgba(10,22,16,.72);display:grid;gap:8px}
 .title-lang-box strong{color:#f3d796;font-size:1rem}
-.title-lang-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-.title-lang-actions .title-panel-action{margin:0;width:auto;min-width:86px;padding:8px 11px;font-size:.94rem}
+.title-lang-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+.title-lang-actions .title-panel-action{margin:0;width:auto;min-width:78px;padding:7px 10px;font-size:.9rem}
 
 html:is([data-lang="en"],[data-lang="es"],[data-lang="pt-BR"]),html:is([data-lang="en"],[data-lang="es"],[data-lang="pt-BR"]) body,html:is([data-lang="en"],[data-lang="es"],[data-lang="pt-BR"]) .shop-image-stage,html:is([data-lang="en"],[data-lang="es"],[data-lang="pt-BR"]) .codex-image-stage{font-family:Georgia,'Times New Roman','Palatino Linotype',serif}
 html:is([data-lang="en"],[data-lang="es"],[data-lang="pt-BR"]) .image-brand{font-size:25px;letter-spacing:.02em}
@@ -1409,6 +1409,10 @@ html[data-lang="pt-BR"] .market-image-card:has(.popular-badge)::after{content:'�
 html[data-lang="pt-BR"] .market-image-card:has(.popular-badge):not(:has(.boom-badge))::after{content:'✦ Em alta +10%';font-size:12.5px}
 html[data-lang="pt-BR"] .market-image-card:has(.boom-badge):not(:has(.popular-badge))::after{content:'🔥 Alta +15%';font-size:12.5px}
 html[data-lang="pt-BR"] .market-image-card:has(.popular-badge.boom-badge)::after{content:'★ 2× Alta +25%';font-size:12.5px}
+html[data-lang="zh-TW"] .market-image-card:has(.popular-badge)::after{content:'✦ 今日熱門';font-size:12.5px}
+html[data-lang="zh-TW"] .market-image-card:has(.popular-badge):not(:has(.boom-badge))::after{content:'✦ 今日熱門 +10%';font-size:12.5px}
+html[data-lang="zh-TW"] .market-image-card:has(.boom-badge):not(:has(.popular-badge))::after{content:'🔥 風潮 +15%';font-size:12.5px}
+html[data-lang="zh-TW"] .market-image-card:has(.popular-badge.boom-badge)::after{content:'★ 雙重熱門 +25%';font-size:12.5px}
 html:is([data-lang="en"],[data-lang="es"],[data-lang="pt-BR"]) .ledger-image-tabs button{font:600 17.5px Georgia,'Times New Roman',serif}
 html:is([data-lang="en"],[data-lang="es"],[data-lang="pt-BR"]) .ledger-summary-panel>header,html:is([data-lang="en"],[data-lang="es"],[data-lang="pt-BR"]) .ledger-graph-panel>header{font-size:19px}
 html:is([data-lang="en"],[data-lang="es"],[data-lang="pt-BR"]) .ledger-goal-toggle,html:is([data-lang="en"],[data-lang="es"],[data-lang="pt-BR"]) .ledger-graph-range button{font:600 14px Georgia,'Times New Roman',serif;padding:5px 8px}
@@ -1463,5 +1467,10 @@ html:is([data-lang="es"],[data-lang="pt-BR"]) .codex-memo-text{font-size:18px;li
 html:is([data-lang="es"],[data-lang="pt-BR"]) #opening .opening-dialogue .line{font-size:28px;line-height:1.46}
 html:is([data-lang="es"],[data-lang="pt-BR"]) #opening .opening-title h2{font-size:46px}
 
-
-
+/* Traditional Chinese (Taiwan / zh-TW) Serif Typography & CJK Plate Tuning */
+html[data-lang="zh-TW"],html[data-lang="zh-TW"] body,html[data-lang="zh-TW"] .shop-image-stage,html[data-lang="zh-TW"] .codex-image-stage,html[data-lang="zh-TW"] .opening{font-family:'Noto Serif TC','PMingLiU','Songti TC','PingFang TC','Microsoft JhengHei','Noto Serif JP',serif}
+html[data-lang="zh-TW"] .title-en-subtitle{font-family:'Noto Serif TC','PMingLiU','Songti TC','PingFang TC','Microsoft JhengHei',serif;font-size:28px;letter-spacing:.22em}
+html[data-lang="zh-TW"] .title-en-plate{font-family:'Noto Serif TC','PMingLiU','Songti TC','PingFang TC','Microsoft JhengHei',serif;font-size:24px;letter-spacing:.14em}
+html[data-lang="zh-TW"] .title-panel-action{font-family:'Noto Serif TC','PMingLiU','Songti TC','PingFang TC','Microsoft JhengHei',serif}
+html[data-lang="zh-TW"] .image-shelf .good .name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-lang="zh-TW"] .market-image-card .market-card-buy:disabled{font-size:13.5px;line-height:1.18;padding:0 8px}

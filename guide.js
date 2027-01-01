@@ -231,7 +231,8 @@ const GUIDE = (() => {
   const isEn = () => typeof I18N !== 'undefined' && I18N.isEn();
   const isEs = () => typeof I18N !== 'undefined' && I18N.isEs();
   const isPtBr = () => typeof I18N !== 'undefined' && I18N.isPtBr();
-  const pick = (ja, en, es, ptBr) => (isPtBr() && ptBr !== undefined ? ptBr : isEs() && es !== undefined ? es : isEn() ? en : ja);
+  const isZhTw = () => typeof I18N !== 'undefined' && I18N.isZhTw();
+  const pick = (ja, en, es, ptBr, zhTw) => (isZhTw() && zhTw !== undefined ? zhTw : isPtBr() && ptBr !== undefined ? ptBr : isEs() && es !== undefined ? es : isEn() ? en : ja);
 
   const PARTS_EN = [
     {
@@ -388,9 +389,10 @@ const GUIDE = (() => {
 
   function localizedPart(partIdx) {
     const base = PARTS[partIdx] || PARTS[0];
+    const zhPart = isZhTw() && typeof window !== 'undefined' ? window.STORY_ZH_TW?.GUIDE_PARTS_ZH_TW?.[partIdx] : null;
     const ptPart = isPtBr() && typeof window !== 'undefined' ? window.STORY_PT_BR?.GUIDE_PARTS_PT_BR?.[partIdx] : null;
     const esPart = isEs() && typeof window !== 'undefined' ? window.STORY_ES?.GUIDE_PARTS_ES?.[partIdx] : null;
-    const loc = ptPart || esPart || (isEn() ? PARTS_EN[partIdx] : null);
+    const loc = zhPart || ptPart || esPart || (isEn() ? PARTS_EN[partIdx] : null);
     if (!loc) return base;
     return {
       ...base,
@@ -503,7 +505,7 @@ const GUIDE = (() => {
 
     const tag = box.querySelector('.guide-spotlight-tag');
     if (tag) {
-      const label = typeof page.spotlightLabel === 'function' ? page.spotlightLabel() : (page.spotlightLabel || pick('✦ ここ', '✦ Here', '✦ Aquí', '✦ Aqui'));
+      const label = typeof page.spotlightLabel === 'function' ? page.spotlightLabel() : (page.spotlightLabel || pick('✦ ここ', '✦ Here', '✦ Aquí', '✦ Aqui', '✦ 這裡'));
       tag.textContent = label;
       const placeBelow = rect.top < 54;
       tag.classList.toggle('below', placeBelow);
@@ -559,7 +561,7 @@ const GUIDE = (() => {
     ).join('');
 
     const dots = part.pages.map((_, idx) =>
-      `<button type="button" class="guide-dot ${idx === openState.page ? 'active' : ''}" data-guide-goto="${idx}" aria-label="${pick(`${part.badge} ${idx + 1}ページへ`, `${part.badge} Page ${idx + 1}`, `${part.badge} Página ${idx + 1}`, `${part.badge} Página ${idx + 1}`)}"></button>`
+      `<button type="button" class="guide-dot ${idx === openState.page ? 'active' : ''}" data-guide-goto="${idx}" aria-label="${pick(`${part.badge} ${idx + 1}ページへ`, `${part.badge} Page ${idx + 1}`, `${part.badge} Página ${idx + 1}`, `${part.badge} Página ${idx + 1}`, `前往${part.badge}第 ${idx + 1} 頁`)}"></button>`
     ).join('');
 
     const stepsHtml = page.steps.map(step =>
@@ -568,28 +570,28 @@ const GUIDE = (() => {
 
     const statusMsg = typeof page.actionStatus === 'function' ? page.actionStatus() : '';
     const nextLabel = isLastOfPart1
-      ? pick('便利な機能 →', 'Useful Features →', 'Funciones útiles →', 'Recursos Úteis →')
+      ? pick('便利な機能 →', 'Useful Features →', 'Funciones útiles →', 'Recursos Úteis →', '實用功能 →')
       : isLastOverall
-        ? pick('ガイドを閉じる ✓', 'Finish Guide ✓', 'Cerrar guía ✓', 'Fechar guia ✓')
-        : pick('次へ →', 'Next →', 'Siguiente →', 'Próximo →');
+        ? pick('ガイドを閉じる ✓', 'Finish Guide ✓', 'Cerrar guía ✓', 'Fechar guia ✓', '關閉指南 ✓')
+        : pick('次へ →', 'Next →', 'Siguiente →', 'Próximo →', '下一頁 →');
 
     const dockClass = `dock-${page.dock || 'left'}`;
 
     host.innerHTML = `
       <div class="guide-spotlight-box" hidden aria-hidden="true">
-        <span class="guide-spotlight-tag">${pick('✦ ここ', '✦ Here', '✦ Aquí', '✦ Aqui')}</span>
+        <span class="guide-spotlight-tag">${pick('✦ ここ', '✦ Here', '✦ Aquí', '✦ Aqui', '✦ 這裡')}</span>
       </div>
       <div class="guide-dialog ${dockClass}" role="dialog" aria-modal="false" aria-labelledby="guide-title">
         <div class="guide-header">
           <div class="guide-brand">
-            <span class="guide-overline">${pick('CURIO CABINET TUTORIAL', 'CURIO CABINET TUTORIAL', 'GUÍA DEL GABINETE', 'GUIA DO GABINETE')}</span>
-            <div class="guide-part-tabs" role="tablist" aria-label="${pick('ガイドの構成', 'Guide sections', 'Secciones de la guía', 'Seções do guia')}">${partTabs}</div>
+            <span class="guide-overline">${pick('CURIO CABINET TUTORIAL', 'CURIO CABINET TUTORIAL', 'GUÍA DEL GABINETE', 'GUIA DO GABINETE', '珍品商教學指南')}</span>
+            <div class="guide-part-tabs" role="tablist" aria-label="${pick('ガイドの構成', 'Guide sections', 'Secciones de la guía', 'Seções do guia', '指南章節')}">${partTabs}</div>
           </div>
-          <button type="button" class="guide-close-btn" data-guide-close aria-label="${pick('ガイドを閉じる', 'Close guide', 'Cerrar guía', 'Fechar guia')}">${pick('閉じる ×', 'Close ×', 'Cerrar ×', 'Fechar ×')}</button>
+          <button type="button" class="guide-close-btn" data-guide-close aria-label="${pick('ガイドを閉じる', 'Close guide', 'Cerrar guía', 'Fechar guia', '關閉指南')}">${pick('閉じる ×', 'Close ×', 'Cerrar ×', 'Fechar ×', '關閉 ×')}</button>
         </div>
 
         <div class="guide-meta-bar">
-          <span class="guide-part-pill">${part.badge}${pick('：', ': ', ': ', ': ')}${part.title}</span>
+          <span class="guide-part-pill">${part.badge}${pick('：', ': ', ': ', ': ', '：')}${part.title}</span>
           <span class="guide-page-counter">${openState.page + 1} / ${totalPages}</span>
         </div>
 
@@ -598,14 +600,14 @@ const GUIDE = (() => {
           <p class="guide-lead">${page.lead}</p>
           ${statusMsg ? `<div class="guide-live-status" role="status">${statusMsg}</div>` : ''}
           <ul class="guide-steps">${stepsHtml}</ul>
-          ${page.tip ? `<aside class="guide-tip"><strong>${pick('◈ メモ', '◈ Note', '◈ Nota', '◈ Nota')}</strong><p>${page.tip}</p></aside>` : ''}
+          ${page.tip ? `<aside class="guide-tip"><strong>${pick('◈ メモ', '◈ Note', '◈ Nota', '◈ Nota', '◈ 備註')}</strong><p>${page.tip}</p></aside>` : ''}
         </div>
 
         <div class="guide-footer">
-          <button type="button" class="guide-skip-btn" data-guide-skip>${pick('スキップして閉じる', 'Skip & Close', 'Saltar y cerrar', 'Pular e fechar')}</button>
-          <div class="guide-dots" aria-label="${pick('ページ一覧', 'Pages', 'Páginas', 'Páginas')}">${dots}</div>
+          <button type="button" class="guide-skip-btn" data-guide-skip>${pick('スキップして閉じる', 'Skip & Close', 'Saltar y cerrar', 'Pular e fechar', '略過並關閉')}</button>
+          <div class="guide-dots" aria-label="${pick('ページ一覧', 'Pages', 'Páginas', 'Páginas', '頁數列表')}">${dots}</div>
           <div class="guide-nav-btns">
-            <button type="button" class="guide-nav-btn" data-guide-prev ${isFirstOverall ? 'disabled' : ''}>${pick('← 前へ', '← Prev', '← Ant.', '← Ant.')}</button>
+            <button type="button" class="guide-nav-btn" data-guide-prev ${isFirstOverall ? 'disabled' : ''}>${pick('← 前へ', '← Prev', '← Ant.', '← Ant.', '← 上一頁')}</button>
             <button type="button" class="guide-nav-btn primary" data-guide-next>${nextLabel}</button>
           </div>
         </div>

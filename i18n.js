@@ -12,23 +12,24 @@
   const listeners = new Set();
 
   function normalizeLang(val) {
-    if (val === 'en' || val === 'es' || val === 'pt-BR') return val;
+    if (val === 'en' || val === 'es' || val === 'pt-BR' || val === 'zh-TW') return val;
     if (typeof val === 'string' && /^pt(-br)?$/i.test(val.trim())) return 'pt-BR';
+    if (typeof val === 'string' && /^zh(-(tw|hant|hk|mo))?$/i.test(val.trim())) return 'zh-TW';
     return 'ja';
   }
 
   function isSupportedLang(val) {
-    return val === 'ja' || val === 'en' || val === 'es' || val === 'pt-BR';
+    return val === 'ja' || val === 'en' || val === 'es' || val === 'pt-BR' || val === 'zh-TW';
   }
 
   function readStoredLang() {
     try {
       const q = new URLSearchParams(win.location?.search || '').get('lang');
-      if (q && (isSupportedLang(q) || /^pt(-br)?$/i.test(q))) return normalizeLang(q);
+      if (q && (isSupportedLang(q) || /^pt(-br)?$/i.test(q) || /^zh(-(tw|hant|hk|mo))?$/i.test(q))) return normalizeLang(q);
     } catch {}
     try {
       const stored = win.localStorage?.getItem(LANG_KEY);
-      if (stored && (isSupportedLang(stored) || /^pt(-br)?$/i.test(stored))) return normalizeLang(stored);
+      if (stored && (isSupportedLang(stored) || /^pt(-br)?$/i.test(stored) || /^zh(-(tw|hant|hk|mo))?$/i.test(stored))) return normalizeLang(stored);
     } catch {}
     return 'ja';
   }
@@ -60,7 +61,12 @@
     return currentLang === 'pt-BR';
   }
 
-  function pick(ja, en, es, ptBr) {
+  function isZhTw() {
+    return currentLang === 'zh-TW';
+  }
+
+  function pick(ja, en, es, ptBr, zhTw) {
+    if (currentLang === 'zh-TW') return zhTw !== undefined ? zhTw : ja;
     if (currentLang === 'pt-BR') return ptBr !== undefined ? ptBr : (en !== undefined ? en : ja);
     if (currentLang === 'es') return es !== undefined ? es : (en !== undefined ? en : ja);
     if (currentLang === 'en') return en !== undefined ? en : ja;
@@ -74,7 +80,7 @@
 
   function formatNumber(n) {
     const num = Math.round(Number(n) || 0);
-    return num.toLocaleString(currentLang === 'pt-BR' ? 'pt-BR' : (currentLang === 'ja' ? 'ja-JP' : 'en-US'));
+    return num.toLocaleString(currentLang === 'pt-BR' ? 'pt-BR' : (currentLang === 'zh-TW' ? 'zh-TW' : (currentLang === 'ja' ? 'ja-JP' : 'en-US')));
   }
 
   function formatGold(n) {
@@ -436,7 +442,12 @@
     return win.I18N_PT_BR || {};
   }
 
+  function zhTwDict() {
+    return win.I18N_ZH_TW || {};
+  }
+
   function shell(key, jaFallback) {
+    if (isZhTw()) return zhTwDict().SHELL_ZH_TW?.[key] ?? jaFallback;
     if (isPtBr()) return ptBrDict().SHELL_PT_BR?.[key] ?? SHELL_EN[key] ?? jaFallback;
     if (isEs()) return esDict().SHELL_ES?.[key] ?? SHELL_EN[key] ?? jaFallback;
     if (isEn()) return SHELL_EN[key] ?? jaFallback;
@@ -448,6 +459,7 @@
     if (!p) return jaFallback || '';
     const id = typeof p === 'string' ? p : p.id;
     const fallback = jaFallback !== undefined ? jaFallback : (typeof p === 'string' ? p : (p.name || ''));
+    if (isZhTw()) return zhTwDict().PRODUCTS_ZH_TW?.[id]?.name || fallback;
     if (isPtBr()) return ptBrDict().PRODUCTS_PT_BR?.[id]?.name || PRODUCTS_EN[id]?.name || fallback;
     if (isEs()) return esDict().PRODUCTS_ES?.[id]?.name || PRODUCTS_EN[id]?.name || fallback;
     if (isEn()) return PRODUCTS_EN[id]?.name || fallback;
@@ -457,6 +469,7 @@
     if (!p) return jaFallback || '';
     const id = typeof p === 'string' ? p : p.id;
     const fallback = jaFallback !== undefined ? jaFallback : (typeof p === 'object' ? (p.desc || '') : '');
+    if (isZhTw()) return zhTwDict().PRODUCTS_ZH_TW?.[id]?.desc ?? fallback;
     if (isPtBr()) return ptBrDict().PRODUCTS_PT_BR?.[id]?.desc ?? PRODUCTS_EN[id]?.desc ?? fallback;
     if (isEs()) return esDict().PRODUCTS_ES?.[id]?.desc ?? PRODUCTS_EN[id]?.desc ?? fallback;
     if (isEn()) return PRODUCTS_EN[id]?.desc ?? fallback;
@@ -466,6 +479,7 @@
     if (!p) return jaFallback || '';
     const id = typeof p === 'string' ? p : p.id;
     const fallback = jaFallback !== undefined ? jaFallback : (typeof p === 'object' ? (p.rarity || '') : '');
+    if (isZhTw()) return zhTwDict().PRODUCTS_ZH_TW?.[id]?.rarity || fallback;
     if (isPtBr()) return ptBrDict().PRODUCTS_PT_BR?.[id]?.rarity || PRODUCTS_EN[id]?.rarity || fallback;
     if (isEs()) return esDict().PRODUCTS_ES?.[id]?.rarity || PRODUCTS_EN[id]?.rarity || fallback;
     if (isEn()) return PRODUCTS_EN[id]?.rarity || fallback;
@@ -473,6 +487,7 @@
   }
   function equipName(id, defOrFallback) {
     const fallback = typeof defOrFallback === 'string' ? defOrFallback : (defOrFallback?.name || id);
+    if (isZhTw()) return zhTwDict().EQUIPMENT_ZH_TW?.[id]?.name || fallback;
     if (isPtBr()) return ptBrDict().EQUIPMENT_PT_BR?.[id]?.name || EQUIPMENT_EN[id]?.name || fallback;
     if (isEs()) return esDict().EQUIPMENT_ES?.[id]?.name || EQUIPMENT_EN[id]?.name || fallback;
     if (isEn()) return EQUIPMENT_EN[id]?.name || fallback;
@@ -480,6 +495,7 @@
   }
   function equipDesc(id, defOrFallback) {
     const fallback = typeof defOrFallback === 'string' ? defOrFallback : (defOrFallback?.desc || '');
+    if (isZhTw()) return zhTwDict().EQUIPMENT_ZH_TW?.[id]?.desc || fallback;
     if (isPtBr()) return ptBrDict().EQUIPMENT_PT_BR?.[id]?.desc || EQUIPMENT_EN[id]?.desc || fallback;
     if (isEs()) return esDict().EQUIPMENT_ES?.[id]?.desc || EQUIPMENT_EN[id]?.desc || fallback;
     if (isEn()) return EQUIPMENT_EN[id]?.desc || fallback;
@@ -487,6 +503,7 @@
   }
   function routeName(id, defOrFallback) {
     const fallback = typeof defOrFallback === 'string' ? defOrFallback : (defOrFallback?.name || id);
+    if (isZhTw()) return zhTwDict().ROUTES_ZH_TW?.[id]?.name || fallback;
     if (isPtBr()) return ptBrDict().ROUTES_PT_BR?.[id]?.name || ROUTES_EN[id]?.name || fallback;
     if (isEs()) return esDict().ROUTES_ES?.[id]?.name || ROUTES_EN[id]?.name || fallback;
     if (isEn()) return ROUTES_EN[id]?.name || fallback;
@@ -494,6 +511,7 @@
   }
   function routeDesc(id, defOrFallback) {
     const fallback = typeof defOrFallback === 'string' ? defOrFallback : (defOrFallback?.desc || '');
+    if (isZhTw()) return zhTwDict().ROUTES_ZH_TW?.[id]?.desc || fallback;
     if (isPtBr()) return ptBrDict().ROUTES_PT_BR?.[id]?.desc || ROUTES_EN[id]?.desc || fallback;
     if (isEs()) return esDict().ROUTES_ES?.[id]?.desc || ROUTES_EN[id]?.desc || fallback;
     if (isEn()) return ROUTES_EN[id]?.desc || fallback;
@@ -503,6 +521,7 @@
     if (!c) return jaFallback || '';
     const id = typeof c === 'string' ? c : c.id;
     const fallback = jaFallback !== undefined ? jaFallback : (typeof c === 'string' ? c : (c.name || ''));
+    if (isZhTw() && id && zhTwDict().CUSTOMERS_ZH_TW?.[id]?.name) return zhTwDict().CUSTOMERS_ZH_TW[id].name;
     if (isPtBr() && id && ptBrDict().CUSTOMERS_PT_BR?.[id]?.name) return ptBrDict().CUSTOMERS_PT_BR[id].name;
     if (isEs() && id && esDict().CUSTOMERS_ES?.[id]?.name) return esDict().CUSTOMERS_ES[id].name;
     if (isEn() && id && CUSTOMERS_EN[id]?.name) return CUSTOMERS_EN[id].name;
@@ -512,6 +531,7 @@
     if (!c) return jaFallback || '';
     const id = typeof c === 'string' ? c : c.id;
     const fallback = jaFallback !== undefined ? jaFallback : (typeof c === 'object' ? (c.line || '') : '');
+    if (isZhTw() && id && zhTwDict().CUSTOMERS_ZH_TW?.[id]?.line) return zhTwDict().CUSTOMERS_ZH_TW[id].line;
     if (isPtBr() && id && ptBrDict().CUSTOMERS_PT_BR?.[id]?.line) return ptBrDict().CUSTOMERS_PT_BR[id].line;
     if (isEs() && id && esDict().CUSTOMERS_ES?.[id]?.line) return esDict().CUSTOMERS_ES[id].line;
     if (isEn() && id && CUSTOMERS_EN[id]?.line) return CUSTOMERS_EN[id].line;
@@ -519,6 +539,7 @@
   }
   function clientName(raw) {
     if (!raw) return '';
+    if (isZhTw()) return zhTwDict().CLIENT_NAME_JA_TO_ZH_TW?.[raw] || raw;
     if (isPtBr()) return ptBrDict().CLIENT_NAME_JA_TO_PT_BR?.[raw] || CLIENT_NAME_JA_TO_EN[raw] || raw;
     if (isEs()) return esDict().CLIENT_NAME_JA_TO_ES?.[raw] || CLIENT_NAME_JA_TO_EN[raw] || raw;
     if (isEn()) return CLIENT_NAME_JA_TO_EN[raw] || raw;
@@ -528,6 +549,7 @@
     if (rankOrLevel === null || rankOrLevel === undefined) return jaFallback || '';
     const level = typeof rankOrLevel === 'object' ? rankOrLevel.level : rankOrLevel;
     const fallback = jaFallback !== undefined ? jaFallback : (typeof rankOrLevel === 'object' ? (rankOrLevel.title || '') : '');
+    if (isZhTw()) return zhTwDict().REPUTATION_ZH_TW?.[level]?.title || fallback;
     if (isPtBr()) return ptBrDict().REPUTATION_PT_BR?.[level]?.title || REPUTATION_EN[level]?.title || fallback;
     if (isEs()) return esDict().REPUTATION_ES?.[level]?.title || REPUTATION_EN[level]?.title || fallback;
     if (isEn()) return REPUTATION_EN[level]?.title || fallback;
@@ -537,6 +559,7 @@
     if (rankOrLevel === null || rankOrLevel === undefined) return jaFallback || '';
     const level = typeof rankOrLevel === 'object' ? rankOrLevel.level : rankOrLevel;
     const fallback = jaFallback !== undefined ? jaFallback : (typeof rankOrLevel === 'object' ? (rankOrLevel.perkText || '') : '');
+    if (isZhTw()) return zhTwDict().REPUTATION_ZH_TW?.[level]?.perkText || fallback;
     if (isPtBr()) return ptBrDict().REPUTATION_PT_BR?.[level]?.perkText || REPUTATION_EN[level]?.perkText || fallback;
     if (isEs()) return esDict().REPUTATION_ES?.[level]?.perkText || REPUTATION_EN[level]?.perkText || fallback;
     if (isEn()) return REPUTATION_EN[level]?.perkText || fallback;
@@ -544,6 +567,7 @@
   }
   function boomName(id, defOrFallback) {
     const fallback = typeof defOrFallback === 'string' ? defOrFallback : (defOrFallback?.name || id);
+    if (isZhTw()) return zhTwDict().BOOMS_ZH_TW?.[id]?.name || fallback;
     if (isPtBr()) return ptBrDict().BOOMS_PT_BR?.[id]?.name || BOOMS_EN[id]?.name || fallback;
     if (isEs()) return esDict().BOOMS_ES?.[id]?.name || BOOMS_EN[id]?.name || fallback;
     if (isEn()) return BOOMS_EN[id]?.name || fallback;
@@ -551,6 +575,7 @@
   }
   function boomLine(id, defOrFallback) {
     const fallback = typeof defOrFallback === 'string' ? defOrFallback : (defOrFallback?.line || '');
+    if (isZhTw()) return zhTwDict().BOOMS_ZH_TW?.[id]?.line || fallback;
     if (isPtBr()) return ptBrDict().BOOMS_PT_BR?.[id]?.line || BOOMS_EN[id]?.line || fallback;
     if (isEs()) return esDict().BOOMS_ES?.[id]?.line || BOOMS_EN[id]?.line || fallback;
     if (isEn()) return BOOMS_EN[id]?.line || fallback;
@@ -558,12 +583,14 @@
   }
   function endingName(id, jaMapOrFallback) {
     const fallback = typeof jaMapOrFallback === 'string' ? jaMapOrFallback : (jaMapOrFallback?.[id] || id);
+    if (isZhTw()) return zhTwDict().ENDINGS_ZH_TW?.[id] || fallback;
     if (isPtBr()) return ptBrDict().ENDINGS_PT_BR?.[id] || ENDINGS_EN[id] || fallback;
     if (isEs()) return esDict().ENDINGS_ES?.[id] || ENDINGS_EN[id] || fallback;
     if (isEn()) return ENDINGS_EN[id] || fallback;
     return fallback;
   }
   function speechList(key, jaListOrMap) {
+    if (isZhTw()) return zhTwDict().SPEECH_ZH_TW?.[key] || zhTwDict().SPEECH_ZH_TW?.prepare || SPEECH_EN[key] || SPEECH_EN.prepare;
     if (isPtBr()) return ptBrDict().SPEECH_PT_BR?.[key] || ptBrDict().SPEECH_PT_BR?.prepare || SPEECH_EN[key] || SPEECH_EN.prepare;
     if (isEs()) return esDict().SPEECH_ES?.[key] || esDict().SPEECH_ES?.prepare || SPEECH_EN[key] || SPEECH_EN.prepare;
     if (isEn()) return SPEECH_EN[key] || SPEECH_EN.prepare;
@@ -572,6 +599,7 @@
   }
   function afterOpeningLine(idx, jaArrOrStr) {
     const fallback = typeof jaArrOrStr === 'string' ? jaArrOrStr : (Array.isArray(jaArrOrStr) ? (jaArrOrStr[idx] || '') : '');
+    if (isZhTw()) return zhTwDict().AFTER_OPENING_ZH_TW?.[idx] || zhTwDict().AFTER_OPENING_ZH_TW?.[0] || fallback;
     if (isPtBr()) return ptBrDict().AFTER_OPENING_PT_BR?.[idx] || ptBrDict().AFTER_OPENING_PT_BR?.[0] || AFTER_OPENING_EN[idx] || fallback;
     if (isEs()) return esDict().AFTER_OPENING_ES?.[idx] || esDict().AFTER_OPENING_ES?.[0] || AFTER_OPENING_EN[idx] || fallback;
     if (isEn()) return AFTER_OPENING_EN[idx] || AFTER_OPENING_EN[0] || fallback;
@@ -579,18 +607,21 @@
   }
   function debtCelebrationLine(idx, jaArrOrStr) {
     const fallback = typeof jaArrOrStr === 'string' ? jaArrOrStr : (Array.isArray(jaArrOrStr) ? (jaArrOrStr[idx] || '') : '');
+    if (isZhTw()) return zhTwDict().DEBT_CELEBRATION_ZH_TW?.[idx] || fallback;
     if (isPtBr()) return ptBrDict().DEBT_CELEBRATION_PT_BR?.[idx] || DEBT_CELEBRATION_EN[idx] || fallback;
     if (isEs()) return esDict().DEBT_CELEBRATION_ES?.[idx] || DEBT_CELEBRATION_EN[idx] || fallback;
     if (isEn()) return DEBT_CELEBRATION_EN[idx] || fallback;
     return fallback;
   }
   function moodLabel(mood) {
+    if (isZhTw()) return zhTwDict().MOODS_ZH_TW?.[mood] || zhTwDict().MOODS_ZH_TW?.normal || '平靜';
     if (isPtBr()) return ptBrDict().MOODS_PT_BR?.[mood] || ptBrDict().MOODS_PT_BR?.normal || MOODS_EN[mood] || MOODS_EN.normal;
     if (isEs()) return esDict().MOODS_ES?.[mood] || esDict().MOODS_ES?.normal || MOODS_EN[mood] || MOODS_EN.normal;
     if (isEn()) return MOODS_EN[mood] || MOODS_EN.normal;
     return ({ proud: '得意', happy: '笑顔', surprised: '驚き', worried: '困惑', angry: '不満' })[mood] || '通常';
   }
   function speakerLabel(idOrName) {
+    if (isZhTw()) return zhTwDict().SPEAKER_JA_TO_ZH_TW?.[idOrName] || idOrName;
     if (isPtBr()) return ptBrDict().SPEAKER_JA_TO_PT_BR?.[idOrName] || idOrName;
     if (isEs()) return esDict().SPEAKER_JA_TO_ES?.[idOrName] || idOrName;
     if (!isEn()) return idOrName;
@@ -622,15 +653,15 @@
     return map[idOrName] || idOrName;
   }
   function isLisetteSpeaker(s) {
-    return s === 'リゼット' || s === 'Lisette';
+    return s === 'リゼット' || s === 'Lisette' || s === '莉潔特';
   }
   function isNarratorSpeaker(s) {
-    return s === '地の文' || s === 'Narration' || s === 'Narración' || s === 'Narração' || s === null || s === '';
+    return s === '地の文' || s === 'Narration' || s === 'Narración' || s === 'Narração' || s === '旁白' || s === null || s === '';
   }
 
-  // Alphabetic scripts type faster (4 chars per 24ms tick vs 2 chars in JP) for smooth reading cadence
+  // Alphabetic scripts type faster (4 chars per 24ms tick vs 2 chars in JP/TC) for smooth reading cadence
   function typingStep() {
-    return currentLang === 'ja' ? 2 : 4;
+    return (currentLang === 'ja' || currentLang === 'zh-TW') ? 2 : 4;
   }
 
   return {
@@ -640,6 +671,7 @@
     isEn,
     isEs,
     isPtBr,
+    isZhTw,
     pick,
     shell,
     fmt: formatTemplate,
