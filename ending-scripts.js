@@ -72,6 +72,9 @@ const ENDING_SCRIPTS_EN=Object.freeze({
 function getEndingScript(id){
  const base=ENDING_SCRIPTS[id];
  if(!base)return null;
+ if(typeof I18N!=='undefined'&&I18N.isKoKr()&&typeof window!=='undefined'&&window.STORY_KO_KR?.ENDING_SCRIPTS_KO_KR?.[id]){
+  return window.STORY_KO_KR.ENDING_SCRIPTS_KO_KR[id];
+ }
  if(typeof I18N!=='undefined'&&I18N.isZhTw()&&typeof window!=='undefined'&&window.STORY_ZH_TW?.ENDING_SCRIPTS_ZH_TW?.[id]){
   return window.STORY_ZH_TW.ENDING_SCRIPTS_ZH_TW[id];
  }

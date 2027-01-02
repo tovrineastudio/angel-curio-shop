@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;500;600;700&display=swap');
 :root{font-family:'Noto Serif JP',serif;color:#e9dfc9;background:#111714;font-size:14px}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#29372f,#121a16 55%,#101310)}
 button,input{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.38}button:focus-visible,input:focus-visible{outline:2px solid #f0ce86;outline-offset:2px}.hidden{display:none!important}
@@ -1334,11 +1334,11 @@ html[data-whole-canvas-phone] .guide-nav-btn{min-height:56px;padding:11px 22px;f
 #opening .ending-result .ending-studio-credit{margin:16px 0 0;font-size:18px;letter-spacing:.1em;color:#cbb98f}
 
 /* =========================================================================
- * 5-Language (JA / EN / ES / PT-BR / ZH-TW) Switcher & Multilingual Typography
+ * 6-Language (JA / EN / ES / PT-BR / ZH-TW / KO-KR) Switcher & Typography
  * ========================================================================= */
-.title-lang-switch{position:absolute;right:28px;bottom:54px;z-index:4;display:inline-flex;align-items:center;gap:2px;padding:4px 5px;border-radius:999px;border:1.5px solid rgba(212,174,98,.68);background:rgba(8,22,17,.9);box-shadow:0 6px 20px rgba(0,0,0,.68),inset 0 0 0 1px rgba(249,215,133,.14)}
-.title-lang-sep{color:rgba(239,218,172,.42);font:500 14.5px Georgia,serif;padding:0 1px;user-select:none}
-.title-lang-btn{border:0;border-radius:999px;background:transparent;color:rgba(239,218,172,.78);padding:6px 9px;font:600 15.5px 'Noto Serif JP','Noto Serif TC',Georgia,serif;letter-spacing:.03em;white-space:nowrap;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}
+.title-lang-switch{position:absolute;right:28px;bottom:54px;z-index:4;display:inline-flex;align-items:center;gap:1px;padding:4px 5px;border-radius:999px;border:1.5px solid rgba(212,174,98,.68);background:rgba(8,22,17,.9);box-shadow:0 6px 20px rgba(0,0,0,.68),inset 0 0 0 1px rgba(249,215,133,.14)}
+.title-lang-sep{color:rgba(239,218,172,.42);font:500 14px Georgia,serif;padding:0 1px;user-select:none}
+.title-lang-btn{border:0;border-radius:999px;background:transparent;color:rgba(239,218,172,.78);padding:5px 8px;font:600 15px 'Noto Serif JP','Noto Serif TC','Noto Serif KR',Georgia,serif;letter-spacing:.02em;white-space:nowrap;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}
 .title-lang-btn:hover,.title-lang-btn:focus-visible{color:#fff3cf;outline:none}
 .title-lang-btn.active,.title-lang-btn.is-active{background:linear-gradient(180deg,#cfa759,#8f6b2f);color:#141008;box-shadow:0 2px 8px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,244,209,.5)}
 .title-en-subtitle{position:absolute;left:958px;top:330px;width:600px;z-index:2;pointer-events:none;text-align:center;font:600 22px Georgia,'Times New Roman',serif;letter-spacing:.16em;color:#f5d999;text-shadow:0 2px 10px rgba(0,0,0,.96),0 0 3px rgba(0,0,0,.95)}
@@ -1413,6 +1413,10 @@ html[data-lang="zh-TW"] .market-image-card:has(.popular-badge)::after{content:'�
 html[data-lang="zh-TW"] .market-image-card:has(.popular-badge):not(:has(.boom-badge))::after{content:'✦ 今日熱門 +10%';font-size:12.5px}
 html[data-lang="zh-TW"] .market-image-card:has(.boom-badge):not(:has(.popular-badge))::after{content:'🔥 風潮 +15%';font-size:12.5px}
 html[data-lang="zh-TW"] .market-image-card:has(.popular-badge.boom-badge)::after{content:'★ 雙重熱門 +25%';font-size:12.5px}
+html[data-lang="ko-KR"] .market-image-card:has(.popular-badge)::after{content:'✦ 오늘의 인기';font-size:12.5px}
+html[data-lang="ko-KR"] .market-image-card:has(.popular-badge):not(:has(.boom-badge))::after{content:'✦ 오늘의 인기 +10%';font-size:12.5px}
+html[data-lang="ko-KR"] .market-image-card:has(.boom-badge):not(:has(.popular-badge))::after{content:'🔥 유행 +15%';font-size:12.5px}
+html[data-lang="ko-KR"] .market-image-card:has(.popular-badge.boom-badge)::after{content:'★ 더블 인기 +25%';font-size:12.5px}
 html:is([data-lang="en"],[data-lang="es"],[data-lang="pt-BR"]) .ledger-image-tabs button{font:600 17.5px Georgia,'Times New Roman',serif}
 html:is([data-lang="en"],[data-lang="es"],[data-lang="pt-BR"]) .ledger-summary-panel>header,html:is([data-lang="en"],[data-lang="es"],[data-lang="pt-BR"]) .ledger-graph-panel>header{font-size:19px}
 html:is([data-lang="en"],[data-lang="es"],[data-lang="pt-BR"]) .ledger-goal-toggle,html:is([data-lang="en"],[data-lang="es"],[data-lang="pt-BR"]) .ledger-graph-range button{font:600 14px Georgia,'Times New Roman',serif;padding:5px 8px}
@@ -1474,3 +1478,19 @@ html[data-lang="zh-TW"] .title-en-plate{font-family:'Noto Serif TC','PMingLiU','
 html[data-lang="zh-TW"] .title-panel-action{font-family:'Noto Serif TC','PMingLiU','Songti TC','PingFang TC','Microsoft JhengHei',serif}
 html[data-lang="zh-TW"] .image-shelf .good .name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html[data-lang="zh-TW"] .market-image-card .market-card-buy:disabled{font-size:13.5px;line-height:1.18;padding:0 8px}
+
+/* Korean (South Korea / ko-KR) Hangul Serif Typography, Keep-All Wrapping & Plate Tuning */
+html[data-lang="ko-KR"],html[data-lang="ko-KR"] body,html[data-lang="ko-KR"] .shop-image-stage,html[data-lang="ko-KR"] .codex-image-stage,html[data-lang="ko-KR"] .opening{font-family:'Noto Serif KR','Batang','AppleMyungjo','NanumMyeongjo','Malgun Gothic','Noto Serif JP',serif;word-break:keep-all;overflow-wrap:break-word}
+html[data-lang="ko-KR"] .title-en-subtitle{font-family:'Noto Serif KR','Batang','AppleMyungjo','NanumMyeongjo',serif;font-size:28px;letter-spacing:.18em}
+html[data-lang="ko-KR"] .title-en-plate{font-family:'Noto Serif KR','Batang','AppleMyungjo','NanumMyeongjo',serif;font-size:23px;letter-spacing:.08em}
+html[data-lang="ko-KR"] .title-panel-action,html[data-lang="ko-KR"] .audio-shelf-btn,html[data-lang="ko-KR"] .guide-shelf-btn,html[data-lang="ko-KR"] .ledger-image-tabs button,html[data-lang="ko-KR"] .ledger-inline-buy,html[data-lang="ko-KR"] .ledger-inline-detail{font-family:'Noto Serif KR','Batang','AppleMyungjo','NanumMyeongjo','Malgun Gothic',serif}
+html[data-lang="ko-KR"] .image-shelf .good .name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-lang="ko-KR"] .image-shelf .good .qty{font-size:13.5px}
+html[data-lang="ko-KR"] .image-dialogue .dialogue-text p,html[data-lang="ko-KR"] #opening .opening-dialogue .line,html[data-lang="ko-KR"] .codex-detail-description,html[data-lang="ko-KR"] .codex-memo-text,html[data-lang="ko-KR"] .modal,html[data-lang="ko-KR"] .guide-card{word-break:keep-all;overflow-wrap:break-word}
+html[data-lang="ko-KR"] .image-dialogue .service-dialogue-actions .btn{font-size:16.5px;padding:7px 13px}
+html[data-lang="ko-KR"] .image-dialogue .normal-event-actions .btn{font-size:16px;line-height:1.24;padding:7px 12px}
+html[data-lang="ko-KR"] .market-image-card .market-card-buy:disabled{font-size:13px;line-height:1.18;padding:0 8px}
+html[data-lang="ko-KR"] .market-image-route .market-route-select small{line-height:1.25}
+html[data-lang="ko-KR"] .codex-detail-description{line-height:1.58}
+html[data-lang="ko-KR"] .codex-memo-text{font-size:20px;line-height:1.5}
+

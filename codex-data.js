@@ -435,6 +435,9 @@ const CODEX_MANUSCRIPT_EN={
 function getCodexEntry(id){
  const base=CODEX_MANUSCRIPT[id];
  if(!base)return null;
+ if(typeof I18N!=='undefined'&&I18N.isKoKr()&&typeof window!=='undefined'&&window.STORY_KO_KR?.CODEX_MANUSCRIPT_KO_KR?.[id]){
+  return {...base,...window.STORY_KO_KR.CODEX_MANUSCRIPT_KO_KR[id]};
+ }
  if(typeof I18N!=='undefined'&&I18N.isZhTw()&&typeof window!=='undefined'&&window.STORY_ZH_TW?.CODEX_MANUSCRIPT_ZH_TW?.[id]){
   return {...base,...window.STORY_ZH_TW.CODEX_MANUSCRIPT_ZH_TW[id]};
  }
@@ -452,6 +455,9 @@ function getCodexEntry(id){
 
 function codexRarityLabel(stars){
  const idx=Math.max(0,Math.min(4,(Number(stars)||1)-1));
+ if(typeof I18N!=='undefined'&&I18N.isKoKr()&&typeof window!=='undefined'&&window.STORY_KO_KR?.CODEX_RARITY_LABELS_KO_KR){
+  return window.STORY_KO_KR.CODEX_RARITY_LABELS_KO_KR[idx]||window.STORY_KO_KR.CODEX_RARITY_LABELS_KO_KR[0];
+ }
  if(typeof I18N!=='undefined'&&I18N.isZhTw()&&typeof window!=='undefined'&&window.STORY_ZH_TW?.CODEX_RARITY_LABELS_ZH_TW){
   return window.STORY_ZH_TW.CODEX_RARITY_LABELS_ZH_TW[idx]||window.STORY_ZH_TW.CODEX_RARITY_LABELS_ZH_TW[0];
  }

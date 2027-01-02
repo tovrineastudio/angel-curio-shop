@@ -74,15 +74,17 @@
 
   function buildInstallGuide(env, hasNativePrompt, lang) {
     const curLang = lang || (typeof I18N !== 'undefined' ? I18N.getLang() : 'ja');
-    const s = curLang === 'zh-TW'
-      ? (typeof I18N_ZH_TW !== 'undefined' ? I18N_ZH_TW.SHELL_ZH_TW : null)
-      : curLang === 'pt-BR'
-        ? (typeof I18N_PT_BR !== 'undefined' ? I18N_PT_BR.SHELL_PT_BR : (typeof I18N !== 'undefined' ? I18N.SHELL_EN : null))
-        : curLang === 'es'
-          ? (typeof I18N_ES !== 'undefined' ? I18N_ES.SHELL_ES : (typeof I18N !== 'undefined' ? I18N.SHELL_EN : null))
-          : curLang === 'en'
-            ? (typeof I18N !== 'undefined' ? I18N.SHELL_EN : null)
-            : null;
+    const s = curLang === 'ko-KR'
+      ? (typeof I18N_KO_KR !== 'undefined' ? I18N_KO_KR.SHELL_KO_KR : null)
+      : curLang === 'zh-TW'
+        ? (typeof I18N_ZH_TW !== 'undefined' ? I18N_ZH_TW.SHELL_ZH_TW : null)
+        : curLang === 'pt-BR'
+          ? (typeof I18N_PT_BR !== 'undefined' ? I18N_PT_BR.SHELL_PT_BR : (typeof I18N !== 'undefined' ? I18N.SHELL_EN : null))
+          : curLang === 'es'
+            ? (typeof I18N_ES !== 'undefined' ? I18N_ES.SHELL_ES : (typeof I18N !== 'undefined' ? I18N.SHELL_EN : null))
+            : curLang === 'en'
+              ? (typeof I18N !== 'undefined' ? I18N.SHELL_EN : null)
+              : null;
     if (hasNativePrompt) {
       return s
         ? { mode: 'native', title: s.installNativeTitle, steps: s.installNativeSteps, note: s.installNativeNote }

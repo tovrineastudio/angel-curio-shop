@@ -53,6 +53,10 @@
     html[data-lang="zh-TW"], html[data-lang="zh-TW"] body {
       font-family: 'Noto Serif TC', 'PMingLiU', 'Songti TC', 'PingFang TC', 'Microsoft JhengHei', 'Noto Serif JP', serif;
     }
+    html[data-lang="ko-KR"], html[data-lang="ko-KR"] body {
+      font-family: 'Noto Serif KR', 'Batang', 'AppleMyungjo', 'NanumMyeongjo', 'Malgun Gothic', serif;
+      word-break: keep-all;
+    }
     html[data-lang="en"] #pwa-install-btn,
     html[data-lang="en"] #fs-recommend-hint,
     html[data-lang="es"] #pwa-install-btn,
@@ -65,6 +69,10 @@
     html[data-lang="zh-TW"] #pwa-install-btn,
     html[data-lang="zh-TW"] #fs-recommend-hint {
       font-family: 'Noto Serif TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
+    }
+    html[data-lang="ko-KR"] #pwa-install-btn,
+    html[data-lang="ko-KR"] #fs-recommend-hint {
+      font-family: 'Noto Serif KR', 'AppleMyungjo', 'Malgun Gothic', system-ui, sans-serif;
     }
     #safe-probe {
       position: fixed;
@@ -708,6 +716,7 @@
   <script src="./i18n-es.js"></script>
   <script src="./i18n-pt-br.js"></script>
   <script src="./i18n-zh-tw.js"></script>
+  <script src="./i18n-ko-kr.js"></script>
   <script src="./i18n.js"></script>
   <script src="./pwa-manager.js"></script>
   <script src="./whole-canvas.js"></script>
